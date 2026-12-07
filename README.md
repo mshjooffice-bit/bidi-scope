@@ -1,5 +1,15 @@
 # Bidi Scope
 
+[العربية](README.ar.md) · [Browser interface source](docs/index.html)
+
+**Web edition (1.0 release candidate):** check up to 10 UTF-8 text/JSON inputs at once, paste samples, switch English/Arabic, see repair guidance, and download JSON reports. All analysis runs in the browser. No packages, uploads or analytics. The existing Python CLI remains available at version 0.1.0.
+
+To run the web interface locally, serve `docs/` with a static file server (for example `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`). For GitHub Pages, choose **Settings → Pages → Deploy from a branch → main → /docs**. The intended public URL is `https://mshjooffice-bit.github.io/bidi-scope/` once Pages is enabled.
+
+Web limits: 10 inputs / 5 MiB total, 1 MiB per input, 128 JSON nesting levels, 200 retained findings per input. The browser engine additionally rejects overly deep JSON. Reports include filenames and pointers, not checked text values. Error inputs are marked incomplete. The web UI does not automatically change text.
+
+Run web-engine tests with `node --test tests/web.test.cjs` (Node.js 20+).
+
 A small, offline Python command-line checker for directional formatting controls in UTF-8 text and JSON localization **values**. It helps reviewers detect unmatched directional scopes and review explicit direction overrides without printing the text being checked. It is a policy linter, not a Unicode rendering engine or a security scanner.
 
 ## Quick start
@@ -62,4 +72,4 @@ The checker reads at most 1 MiB plus one byte, accepts UTF-8 with an optional BO
 
 Report reproducible problems with synthetic examples. Please do not include confidential localization strings in issue reports. Funding information will be added only after the maintainer provides an approved payment link.
 
-This is an initial release candidate (0.1.0). Proposed license: MIT; final publication requires maintainer approval.
+MIT licensed. The web edition is a release candidate pending hosted verification.

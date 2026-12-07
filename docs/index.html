@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, private Unicode bidirectional control checker for Arabic, Hebrew and multilingual JSON localization and text files. No uploads or installation.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bidi Scope — Unicode bidi checker</title>
+<link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./">Bidi Scope <span>WEB · 1.0 RC</span></a><div class="nav"><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub</a><button id="lang" type="button" lang="ar">العربية</button></div></header>
+<main>
+<section class="hero"><p class="eyebrow" data-t="eyebrow">OPEN SOURCE / LOCAL BY DESIGN</p><h1 data-t="heading">Find invisible direction controls.</h1><p class="lead" data-t="intro">Check Arabic, Hebrew and mixed-language localization files for unmatched directional scopes and explicit overrides.</p><p class="privacy" data-t="privacy">No uploads, tracking or account. Your selected content stays in this browser.</p></section>
+<section class="panel" aria-labelledby="input-title"><h2 id="input-title" data-t="inputTitle">01 / Choose your input</h2><label for="files" data-t="files">Select UTF-8 text or JSON files</label><input id="files" type="file" multiple accept=".txt,.json,.md,.csv,text/plain,application/json"><p class="hint" data-t="limits">Up to 10 files, 1 MiB each, 5 MiB total. Or paste one sample below.</p><label for="paste" data-t="paste">Paste text or JSON (optional)</label><textarea id="paste" dir="auto" rows="5" spellcheck="false" autocomplete="off" maxlength="1048576"></textarea><div class="options"><label><span data-t="mode">Format</span> <select id="mode"><option value="auto" data-t="auto">Auto (file extension; paste = text)</option><option value="text" data-t="text">Plain text</option><option value="json">JSON</option></select></label><label class="check"><input id="strict" type="checkbox"><span data-t="strict">Also flag legacy embeddings (LRE/RLE)</span></label></div><div class="buttons"><button class="primary" id="scan" type="button" data-t="scan">Check content</button><button id="demo" type="button" data-t="demo">Try example</button><button id="clear" type="button" data-t="clear">Clear</button></div></section>
+<section class="panel" aria-labelledby="results-title"><div class="section-head"><h2 id="results-title" data-t="results">02 / Results</h2><button id="export" type="button" disabled data-t="download">Download JSON</button></div><p id="status" role="status" aria-live="polite"></p><div id="results"></div><p class="hint" data-t="warning">Findings are review signals, not proof of a security problem. JSON keys and filenames appear in reports; do not share reports containing confidential names.</p></section>
+<section class="explain"><h2 data-t="scope">What this checks</h2><p data-t="scopeBody">Balanced isolates and normal Arabic or Hebrew are allowed. This policy linter checks controls in plain text and JSON string values, not keys, visual layout, source-code semantics or the full Unicode bidi algorithm. It never edits your files. Reports retain 200 findings per input and count the rest.</p></section>
+</main><footer><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">MIT License</a><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">Issues</a><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a><span data-t="local">Local processing</span></footer>
+</body></html>
