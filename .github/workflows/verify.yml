@@ -1,0 +1,20 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Browser engine tests
+        run: node --test tests/web.test.cjs
+      - name: Syntax checks
+        run: |
+          node --check docs/core.js
+          node --check docs/app.js
