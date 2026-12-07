@@ -1,14 +1,24 @@
 # Bidi Scope
 
-[العربية](README.ar.md) · [Browser interface source](docs/index.html)
+[العربية](README.ar.md) · **[Open the free web tool](https://mshjooffice-bit.github.io/bidi-scope/)**
 
-**Web edition (1.0 release candidate):** check up to 10 UTF-8 text/JSON inputs at once, paste samples, switch English/Arabic, see repair guidance, and download JSON reports. All analysis runs in the browser. No packages, uploads or analytics. The existing Python CLI remains available at version 0.1.0.
+## Web edition 2.0
 
-To run the web interface locally, serve `docs/` with a static file server (for example `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`). For GitHub Pages, choose **Settings → Pages → Deploy from a branch → main → /docs**. The intended public URL is `https://mshjooffice-bit.github.io/bidi-scope/` once Pages is enabled.
+Inspect invisible Unicode directional controls in plain text and JSON localization files. No installation, packages, accounts, uploads or analytics. HTML, CSS and JavaScript are served statically; selected content is processed in memory in your browser. MIT licensed.
 
-Web limits: 10 inputs / 5 MiB total, 1 MiB per input, 128 JSON nesting levels, 200 retained findings per input. The browser engine additionally rejects overly deep JSON. Reports include filenames and pointers, not checked text values. Error inputs are marked incomplete. The web UI does not automatically change text.
+- English and Arabic interface with RTL, localized file selection/status/error messages, and light/dark theme. The operating system's file picker itself follows device language.
+- Batch selection, drag and drop, remove individual files, or paste text. Auto mode uses file extension (pasted content defaults to plain text).
+- Optional JSON key inspection, counts for all supported directional controls (including non-error marks), rule filtering, code-point offsets, decoded line/column positions, and locally displayed snippets with named invisible controls. Ordinary Arabic/Hebrew, marks, joiners and balanced isolates are not policy findings by default.
+- Download schema-version-2 JSON reports. Text snippets are not exported; filenames and JSON pointers can disclose private names, so keep reports private.
+- **Optional normalization:** remove *all* directional scope controls (including balanced scopes) from text or JSON string values after previewing a sample near the first change. JSON keys, numeric lexemes, whitespace, unrelated escapes, direction marks, ordinary characters and joiners are preserved. Original files are never modified. This is not a semantic or guaranteed repair: stripping controls may change visual meaning, so review the downloaded copy. JSON keys are reported but never automatically altered. Do not use normalized source code without reviewing the effects.
 
-Run web-engine tests with `node --test tests/web.test.cjs` (Node.js 20+).
+Limits: 10 inputs / 5 MiB total, 1 MiB per input, 128 JSON nesting levels, 125 directional scopes, 512 code-point pointers and 200 retained findings per input; counts include omitted findings. Invalid UTF-8, duplicate JSON keys and malformed JSON fail explicitly. Line/column are one-based within decoded text or JSON strings, not JSON source lines. Offsets are zero-based Unicode code points. No complete Unicode layout analysis, automatic semantic repair or security certification.
+
+To run locally, serve `docs/` with a static file server, e.g. `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. GitHub Pages uses `main` → `/docs`.
+
+Tests: `node --test tests/web.test.cjs` (includes the new workbench suite), Python tests below. Web 2.0 does not change the Python CLI version (0.1.0).
+
+## Python CLI
 
 A small, offline Python command-line checker for directional formatting controls in UTF-8 text and JSON localization **values**. It helps reviewers detect unmatched directional scopes and review explicit direction overrides without printing the text being checked. It is a policy linter, not a Unicode rendering engine or a security scanner.
 
@@ -72,4 +82,4 @@ The checker reads at most 1 MiB plus one byte, accepts UTF-8 with an optional BO
 
 Report reproducible problems with synthetic examples. Please do not include confidential localization strings in issue reports. Funding information will be added only after the maintainer provides an approved payment link.
 
-MIT licensed. The web edition is a release candidate pending hosted verification.
+MIT licensed. Web 2.0 is maintained separately from the Python CLI.

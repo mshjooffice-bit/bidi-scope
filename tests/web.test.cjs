@@ -19,3 +19,5 @@ test('pointer cap',()=>assert.throws(()=>run(JSON.stringify({['x'.repeat(513)]:'
 test('output cap',()=>{const r=run('\u2069'.repeat(1000),{maxFindings:2});assert.equal(r.omitted_findings,998);assert.equal(r.finding_count,1000);assert.equal(r.findings.length,2);});
 test('escaping display',()=>assert.equal(visible('a\u202eb\n'),'"a\\u202eb\\n"'));
 test('large JSON string',()=>assert.equal(run(JSON.stringify('a'.repeat(900000)),{mode:'json'}).finding_count,0));
+
+require("./workbench.test.cjs");
