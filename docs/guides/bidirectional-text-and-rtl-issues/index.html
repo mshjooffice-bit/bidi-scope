@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Understanding Bidirectional Text and RTL Issues (UAX #9)</title>
+<meta name="description" content="Practical guide to mixed Arabic, Hebrew, and English bidirectional text, isolates vs. legacy embeddings, and fixing scrambled punctuation.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/">
+<link rel="alternate" hreflang="ar" href="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/bidirectional-text-and-rtl-issues/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Understanding Bidirectional Text and RTL Issues (UAX #9)">
+<meta property="og:description" content="Practical guide to mixed Arabic, Hebrew, and English bidirectional text, isolates vs. legacy embeddings, and fixing scrambled punctuation.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Understanding Bidirectional Text and RTL Issues (UAX #9)">
+<meta name="twitter:description" content="Practical guide to mixed Arabic, Hebrew, and English bidirectional text, isolates vs. legacy embeddings, and fixing scrambled punctuation.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Understanding Bidirectional Text and RTL Issues","description":"Practical guide to mixed Arabic, Hebrew, and English bidirectional text, isolates vs. legacy embeddings, and fixing scrambled punctuation.","url":"https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Bidi Scope","url":"https://mshjooffice-bit.github.io/bidi-scope/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mshjooffice-bit.github.io/bidi-scope/guides/"},{"@type":"ListItem","position":3,"name":"Understanding Bidirectional Text and RTL Issues","item":"https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/"}]}]}</script>
+</head>
+<body data-tool="guide" data-base="../../">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="Primary"><a href="../../invisible-character-detector/">Invisible</a><a href="../../unicode-text-cleaner/">Cleaner</a><a href="../../bidi-inspector/">Bidi RTL</a><a href="../../trojan-source-detector/">Security</a><a href="../../unicode-text-compare/">Compare</a><a href="../../guides/">Guides</a></nav>
+    <div class="header-actions">
+      <a href="../../ar/guides/bidirectional-text-and-rtl-issues/" lang="ar" hreflang="ar">العربية</a>
+      <button id="theme" type="button">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../">Bidi Scope</a><span aria-hidden="true">/</span>
+    <a href="../../guides/">Guides</a><span aria-hidden="true">/</span>
+    <span>Understanding Bidirectional Text and RTL Issues</span>
+  </nav>
+  <article class="prose">
+    <header class="hero">
+      <p class="kicker">Technical Guide · Unicode Standards</p>
+      <h1>Understanding Bidirectional Text and RTL Issues</h1>
+      <p class="lead">Why mixed Arabic/Hebrew and English text jumps or flips punctuation, how UAX #9 isolates work, and how to prevent directional leaks in localization files.</p>
+      <div class="actions-row">
+        <a class="btn primary" href="../../bidi-inspector/">Open Bidirectional Text Inspector</a>
+      </div>
+    </header>
+    <h2>Stored logical order vs. visual display order</h2><p>Unicode stores characters in logical reading order, regardless of script direction. When software displays mixed right-to-left (Arabic, Hebrew) and left-to-right (Latin, digits) text, the Unicode Bidirectional Algorithm (UAX #9) resolves neutral characters like parentheses, colons, and periods based on surrounding strong characters and paragraph base direction.</p>
+<h2>Why isolates (LRI/RLI/FSI + PDI) replaced legacy embeddings (LRE/RLE + PDF)</h2><p>Older Unicode versions relied on LRE (U+202A), RLE (U+202B), and PDF (U+202C). Embeddings could still leak directional side effects onto neighboring neutral punctuation. Unicode 6.3 introduced Directional Isolates — LRI (U+2066), RLI (U+2067), FSI (U+2068), closed by PDI (U+2069) — which isolate an inline phrase from its neighbors cleanly.</p>
+<h2>Common bidi bugs in production apps</h2><ul><li>Unclosed isolates: Opening an RLI or FSI around a placeholder without appending PDI (U+2069) leaks direction across the rest of the paragraph.</li><li>Stray PDF/PDI controls: Translators or copy-paste workflows delete the opening control while leaving a stray terminator behind.</li><li>Forced overrides (LRO U+202D / RLO U+202E): Reversing characters visually instead of fixing logical order creates maintenance traps and security warnings.</li><li>Missing LRM/RLM/ALM marks around trailing punctuation or version numbers in mixed Arabic-English UI strings.</li></ul>
+<h2>Recommended workflow</h2><p>Use HTML dir=&quot;auto&quot; or &lt;bdi&gt; when rendering in the browser, and use balanced FSI/LRI/RLI + PDI isolates only in plain-text contexts where markup is unavailable. Validate localization strings with Bidi Scope before shipping.</p>
+    <div class="notice-box" style="margin-top:28px">
+      <strong>Inspect your own text locally:</strong>
+      <p class="muted" style="margin:6px 0 12px">All Bidi Scope tools process text strictly inside your browser memory with no uploads or tracking.</p>
+      <a class="btn primary" href="../../bidi-inspector/">Open Bidirectional Text Inspector</a>
+    </div>
+  </article>
+  <section class="directory-section">
+  <h2>Other Bidi Scope tools</h2>
+  <div class="link-grid"><a class="link-card" href="../../"><strong>Inspect invisible Unicode characters and text direction safely.</strong><span>Inspect invisible Unicode characters, bidirectional text overrides, Trojan Source risks, UTS #39 confusables, and JSON localization files privately in your browser.</span></a><a class="link-card" href="../../invisible-character-detector/"><strong>Find hidden and invisible Unicode characters in text or code.</strong><span>Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.</span></a><a class="link-card" href="../../unicode-text-cleaner/"><strong>Clean invisible Unicode characters without breaking valid text.</strong><span>Safely remove zero-width spaces, stray BOMs, soft hyphens, and unwanted controls with before/after diff preview and optional NFC/NFD/NFKC normalization.</span></a><a class="link-card" href="../../bidi-inspector/"><strong>Debug bidirectional RTL/LTR text and invisible direction controls.</strong><span>Check Arabic, Hebrew, and mixed RTL/LTR text for unclosed isolates, unmatched PDF/PDI controls, directional overrides, and stored logical character order.</span></a><a class="link-card" href="../../trojan-source-detector/"><strong>Review source code for Trojan Source and hidden Unicode risks.</strong><span>Review source code and text files for Trojan Source bidi overrides, unbalanced scopes, mixed-script identifiers, and UTS #39 confusables locally in your browser.</span></a><a class="link-card" href="../../unicode-text-compare/"><strong>Compare two texts to uncover invisible Unicode differences.</strong><span>Compare two strings at the Unicode code-point level to find hidden invisible characters, NFC/NFD/NFKC normalization differences, and UTS #39 confusables.</span></a><a class="link-card" href="../../json-localization-checker/"><strong>Inspect JSON localization files for hidden Unicode and bidi bugs.</strong><span>Validate UTF-8 JSON localization files for malformed syntax, duplicate keys, invisible Unicode controls, and bidirectional issues with exact RFC 6901 JSON Pointers.</span></a><a class="link-card" href="../../unicode-confusables/"><strong>Detect Unicode confusables, homoglyphs, and mixed-script text.</strong><span>Detect visually confusable Unicode characters, homoglyph spoofing, and mixed-script identifiers using official Unicode UTS #39 v18.0.0 data locally.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">Free, open-source Unicode inspector and text security toolkit. Runs 100% locally in your browser with no uploads, accounts, ads, or analytics.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../invisible-character-detector/">Invisible Character Detector</a></li>
+          <li><a href="../../unicode-text-cleaner/">Unicode Text Cleaner</a></li>
+          <li><a href="../../bidi-inspector/">Bidirectional RTL Inspector</a></li>
+          <li><a href="../../trojan-source-detector/">Trojan Source Detector</a></li>
+          <li><a href="../../unicode-text-compare/">Unicode Text Compare</a></li>
+          <li><a href="../../json-localization-checker/">JSON Localization Checker</a></li>
+          <li><a href="../../unicode-confusables/">Unicode Confusables (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guides & Standards</h3>
+        <ul>
+          <li><a href="../../guides/">All Technical Guides</a></li>
+          <li><a href="../../guides/invisible-unicode-characters/">Invisible Unicode Characters</a></li>
+          <li><a href="../../guides/bidirectional-text-and-rtl-issues/">Bidirectional Text & RTL</a></li>
+          <li><a href="../../guides/trojan-source-unicode-security/">Trojan Source Security</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Open Source</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">Report an issue</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">Security Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>100% local processing · Unicode 18.0.0 & UTS #39 v18.0.0 data (Unicode License v3)</span>
+      <span>Python CLI 0.1.0 available separately on GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../../app.js?v=3" defer></script>
+</body>
+</html>

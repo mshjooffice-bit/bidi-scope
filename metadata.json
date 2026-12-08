@@ -1,0 +1,5 @@
+{
+  "name": "Bidi Scope",
+  "description": "Free open-source Unicode bidirectional control inspector for UTF-8 and JSON localization files. Inspect invisible controls, review issues and download a normalized copy privately in your browser.",
+  "requestFramePermissions": []
+}

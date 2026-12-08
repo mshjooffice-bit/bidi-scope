@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Invisible Character Detector — Find Hidden Unicode in Text</title>
+<meta name="description" content="Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/">
+<link rel="alternate" hreflang="ar" href="https://mshjooffice-bit.github.io/bidi-scope/ar/invisible-character-detector/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Invisible Character Detector — Find Hidden Unicode in Text">
+<meta property="og:description" content="Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Invisible Character Detector — Find Hidden Unicode in Text">
+<meta name="twitter:description" content="Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Invisible Character Detector — Find Hidden Unicode in Text","url":"https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript enabled for interactive inspection.","softwareVersion":"3.0.0","inLanguage":"en","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","description":"Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/"},{"@type":"ListItem","position":2,"name":"Find hidden and invisible Unicode characters in text or code.","item":"https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/"}]}]}</script>
+</head>
+<body data-tool="invisible" data-base="../" data-level="simple">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="Primary"><a href="../invisible-character-detector/" aria-current="page">Invisible</a><a href="../unicode-text-cleaner/">Cleaner</a><a href="../bidi-inspector/">Bidi RTL</a><a href="../trojan-source-detector/">Security</a><a href="../unicode-text-compare/">Compare</a><a href="../guides/">Guides</a></nav>
+    <div class="header-actions">
+      <a href="../ar/invisible-character-detector/" lang="ar" hreflang="ar">العربية</a>
+      <button id="theme" type="button">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Bidi Scope</a><span aria-hidden="true">/</span><span>Find hidden and invisible Unicode characters in text or code.</span></nav>
+  <section class="hero">
+    <p class="kicker">Invisible Character Inspector · Local UTF-8 &amp; JSON analysis</p>
+    <h1>Find hidden and invisible Unicode characters in text or code.</h1>
+    <p class="lead">Reveal Zero Width Spaces, Soft Hyphens, Non-Breaking Spaces, mid-string BOMs, Unicode Tags, and bidirectional controls with exact line, column, and code-point positions.</p>
+    <p class="meta-line">No accounts · No file uploads · No ads or tracking · 100% local in-browser processing</p>
+  </section>
+
+  <div class="workspace-bar" role="region" aria-label="Workspace mode">
+  <div class="tab-group" role="tablist" aria-label="Tool tabs">
+    <button id="tab-inspect" class="tab-btn" type="button" role="tab" aria-selected="true">Inspector</button>
+    <button id="tab-clean" class="tab-btn" type="button" role="tab" aria-selected="false">Safe Cleaner</button>
+    <button id="tab-compare" class="tab-btn" type="button" role="tab" aria-selected="false">Compare Texts</button>
+    <button id="tab-security" class="tab-btn" type="button" role="tab" aria-selected="false">Security & UTS #39</button>
+  </div>
+  <div class="tab-group" role="tablist" aria-label="Detail level">
+    <button id="level-simple" class="tab-btn" type="button" role="tab" aria-selected="true">Simple view</button>
+    <button id="level-dev" class="tab-btn" type="button" role="tab" aria-selected="false">Developer view</button>
+  </div>
+</div>
+
+<div id="workspace-inspect">
+  <section class="panel" aria-labelledby="input-title">
+    <div class="panel-head">
+      <h2 id="input-title">1. Paste text or choose files</h2>
+      <span class="muted">Up to 10 files · 1 MiB each · 5 MiB total · TXT, JSON, CSV, MD, HTML, XML, JS, TS, PY, CSS, YAML</span>
+    </div>
+
+    <div class="filebox" id="drop">
+      <input id="files" type="file" multiple accept=".txt,.json,.csv,.md,.html,.htm,.xml,.js,.mjs,.cjs,.ts,.tsx,.py,.css,.yaml,.yml,text/plain,application/json" hidden>
+      <div class="filebox-row">
+        <button id="pick" type="button" class="btn">Choose files</button>
+        <span id="file-summary" class="muted" role="status">No files selected</span>
+      </div>
+      <p class="hint">Drag and drop UTF-8 text, JSON, or source files here on desktop. Files are treated strictly as untrusted text and never executed.</p>
+      <ul id="file-list"></ul>
+    </div>
+
+    <label for="paste">Or paste text, JSON, or source code</label>
+    <textarea id="paste" dir="auto" rows="5" spellcheck="false" autocomplete="off" maxlength="1048576" placeholder="Paste text or JSON here to inspect locally..."></textarea>
+
+    <div class="settings-grid">
+      <div>
+        <label for="mode">Input format</label>
+        <select id="mode">
+          <option value="auto">Auto (by file extension)</option>
+          <option value="text">Plain text / source code</option>
+          <option value="json">JSON</option>
+        </select>
+        <p class="hint">Auto treats pasted text as plain text unless JSON is selected.</p>
+      </div>
+      <div class="check-list">
+        <label class="check"><input id="opt-confusables" type="checkbox"><span>Check Unicode confusables & homoglyphs (UTS #39 v18.0.0)</span></label>
+        <label class="check dev-only"><input id="strict" type="checkbox"><span>Also flag legacy embeddings (LRE/RLE)</span></label>
+        <label class="check dev-only"><input id="keys" type="checkbox"><span>Inspect JSON keys as well as values</span></label>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn primary" id="scan" type="button">Inspect content</button>
+      <button class="btn" id="demo" type="button">Load invisible characters example</button>
+      <button class="btn" id="clear" type="button">Clear all</button>
+      <button class="btn danger" id="cancel-scan" type="button" hidden>Cancel scan</button>
+    </div>
+
+    <div class="examples-row">
+      <span>Interactive safe examples:</span>
+      <button class="example-btn" type="button" data-example="invisible">Invisible chars + Emoji</button>
+      <button class="example-btn" type="button" data-example="bidi">Mixed Arabic / Bidi</button>
+      <button class="example-btn" type="button" data-example="trojan">Trojan Source review</button>
+      <button class="example-btn" type="button" data-example="confusables">UTS #39 Confusables</button>
+      <button class="example-btn" type="button" data-example="json">JSON Localization</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="results-title">
+    <div class="panel-head">
+      <h2 id="results-title">2. Review results</h2>
+      <div class="actions-row" style="margin-top:0">
+        <button id="copy-report" class="btn dev-only" type="button" disabled>Copy JSON report</button>
+        <button id="export" class="btn" type="button" disabled>Download report</button>
+      </div>
+    </div>
+    <p id="status" class="muted" role="status" aria-live="polite">Choose files or paste text to inspect locally.</p>
+    <div id="stats" class="stats-grid" hidden></div>
+
+    <div id="filter-bar" class="filter-bar" hidden>
+      <input id="result-search" type="search" placeholder="Search code point, name, pointer, or rule..." aria-label="Search findings">
+      <select id="filter" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="invisible">Invisible characters</option>
+        <option value="bidi">Bidirectional policy</option>
+        <option value="security">Security & confusables</option>
+        <option value="zero-width">Zero-width & tags</option>
+        <option value="space">Special spaces</option>
+      </select>
+      <select id="sev-filter" aria-label="Filter by review level">
+        <option value="all">All review levels</option>
+        <option value="caution">High review</option>
+        <option value="review">Review</option>
+        <option value="info">Info</option>
+      </select>
+    </div>
+
+    <div id="results"></div>
+    <p class="hint">Findings are review signals, not proof of malicious intent, and passing this check is not a security certification. Exported JSON reports omit raw text snippets by default, but include filenames and JSON pointers — keep confidential reports private.</p>
+  </section>
+</div>
+
+<div id="workspace-clean">
+  <section class="panel" id="clean-panel" aria-labelledby="repair-title">
+    <div class="panel-head">
+      <h2 id="repair-title">3. Clean & normalize a copy safely (optional)</h2>
+      <button id="cl-reset" class="btn" type="button">Reset options</button>
+    </div>
+    <p class="muted">Select exactly which invisible character categories to clean. Arabic diacritics (Tashkeel), legitimate shaping joiners, and Emoji ZWJ sequences are protected by default. JSON keys and your original file are never altered.</p>
+
+    <div class="settings-grid">
+      <div class="check-list">
+        <label class="check"><input id="cl-zw" type="checkbox" checked><span>Remove zero-width spaces, word joiners, soft hyphens & stray tags (ZWSP, WJ, SHY)</span></label>
+        <label class="check"><input id="cl-mid-bom" type="checkbox" checked><span>Remove mid-string BOM (U+FEFF after start)</span></label>
+        <label class="check"><input id="cl-bidi-scopes" type="checkbox"><span>Remove directional scope controls (LRE/RLE/LRO/RLO/PDF/LRI/RLI/FSI/PDI)</span></label>
+        <label class="check"><input id="cl-spaces" type="checkbox"><span>Replace non-breaking & unusual spaces (NBSP, NNBSP) with regular space</span></label>
+        <label class="check"><input id="cl-controls" type="checkbox"><span>Remove non-whitespace C0/C1 control characters</span></label>
+      </div>
+      <div class="check-list">
+        <label class="check"><input id="cl-protect" type="checkbox" checked><span><strong>Protect Arabic shaping, diacritics & Emoji ZWJ sequences (recommended)</strong></span></label>
+        <label class="check dev-only"><input id="cl-lead-bom" type="checkbox"><span>Remove leading UTF-8 BOM at file start</span></label>
+        <label class="check dev-only"><input id="cl-bidi-marks" type="checkbox"><span>Remove direction marks (LRM/RLM/ALM — may alter RTL punctuation)</span></label>
+        <label class="check dev-only"><input id="cl-joiners" type="checkbox"><span>Remove non-protected ZWJ/ZWNJ joiners</span></label>
+        <label class="check dev-only"><input id="cl-vs" type="checkbox"><span>Remove variation selectors (may flatten emoji style)</span></label>
+
+        <label for="cl-norm">Unicode Normalization (UAX #15)</label>
+        <select id="cl-norm">
+          <option value="none" selected>None — preserve original characters (default)</option>
+          <option value="NFC">NFC — Canonical Composition (recommended for web UTF-8)</option>
+          <option value="NFD">NFD — Canonical Decomposition</option>
+          <option value="NFKC">NFKC — Compatibility Composition (caution: may alter meaning)</option>
+          <option value="NFKD">NFKD — Compatibility Decomposition (caution: may alter meaning)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="repair-file">Input to clean</label>
+    <select id="repair-file" disabled></select>
+    <div class="actions-row">
+      <button id="preview" class="btn primary" type="button" disabled>Preview cleaned copy</button>
+    </div>
+    <div id="repair-result" aria-live="polite"></div>
+  </section>
+</div>
+
+<div id="workspace-compare" hidden>
+  <section class="panel" aria-labelledby="compare-title">
+    <h2 id="compare-title">Unicode Text Compare</h2>
+    <p class="muted">Compare two strings by exact code points, UTF-16 units, grapheme clusters, hidden invisible characters, normalization forms (NFC/NFD/NFKC/NFKD), and official UTS #39 confusable skeletons.</p>
+    <div class="two-col">
+      <div>
+        <label for="cmp-a">Text A</label>
+        <textarea id="cmp-a" dir="auto" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste first text..."></textarea>
+      </div>
+      <div>
+        <label for="cmp-b">Text B</label>
+        <textarea id="cmp-b" dir="auto" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste second text..."></textarea>
+      </div>
+    </div>
+    <div class="actions-row">
+      <button id="cmp-run" class="btn primary" type="button">Compare texts</button>
+      <button id="cmp-demo" class="btn" type="button">Load lookalike example</button>
+      <button id="cmp-swap" class="btn" type="button">Swap A/B</button>
+      <button id="cmp-clear" class="btn" type="button">Clear</button>
+    </div>
+    <div id="cmp-result" aria-live="polite" style="margin-top:16px"></div>
+  </section>
+</div>
+
+  <section class="directory-section prose">
+    
+    <h2>What this detector checks</h2>
+    <p>Inspects Zero Width Space (U+200B), Zero Width Non-Joiner (U+200C), Zero Width Joiner (U+200D), Word Joiner (U+2060), Soft Hyphen (U+00AD), Byte Order Mark (U+FEFF), Non-Breaking Space (U+00A0), Narrow NBSP (U+202F), typographic spaces (U+2000–U+200A), variation selectors, Unicode tag characters, and all UAX #9 bidirectional controls.</p>
+  
+    <h2>Context-aware review levels (no false panic)</h2>
+    <p>Unlike generic strippers that mark every non-ASCII control as suspicious, Bidi Scope recognizes legitimate Arabic/Persian ZWNJ shaping, Emoji ZWJ sequences, and emoji variation selectors (VS15/VS16), labeling them as Informational rather than errors. Note: hidden characters in pasted AI or document text do not prove AI authorship.</p>
+  
+  </section>
+
+  <section class="directory-section">
+  <h2>Related technical guides</h2>
+  <div class="link-grid"><a class="link-card" href="../guides/invisible-unicode-characters/"><strong>What Are Invisible Unicode Characters?</strong><span>An evidence-based guide to zero-width spaces, joiners, directional controls, soft hyphens, and variation selectors — and why not every invisible character is an error.</span></a><a class="link-card" href="../guides/remove-zero-width-spaces-safely/"><strong>How to Detect and Remove Zero-Width Spaces Safely</strong><span>How to remove U+200B and stray formatting characters from copied text, code, or JSON without damaging valid joiners, Arabic diacritics, or emoji sequences.</span></a><a class="link-card" href="../guides/visually-identical-strings/"><strong>Why Two Visually Identical Strings Can Be Different</strong><span>A concise reference to the four Unicode mechanisms that make two strings look identical to humans while evaluating as unequal in code, databases, and tests.</span></a></div>
+</section>
+  <section class="directory-section">
+  <h2>Other Bidi Scope tools</h2>
+  <div class="link-grid"><a class="link-card" href="../"><strong>Inspect invisible Unicode characters and text direction safely.</strong><span>Inspect invisible Unicode characters, bidirectional text overrides, Trojan Source risks, UTS #39 confusables, and JSON localization files privately in your browser.</span></a><a class="link-card" href="../unicode-text-cleaner/"><strong>Clean invisible Unicode characters without breaking valid text.</strong><span>Safely remove zero-width spaces, stray BOMs, soft hyphens, and unwanted controls with before/after diff preview and optional NFC/NFD/NFKC normalization.</span></a><a class="link-card" href="../bidi-inspector/"><strong>Debug bidirectional RTL/LTR text and invisible direction controls.</strong><span>Check Arabic, Hebrew, and mixed RTL/LTR text for unclosed isolates, unmatched PDF/PDI controls, directional overrides, and stored logical character order.</span></a><a class="link-card" href="../trojan-source-detector/"><strong>Review source code for Trojan Source and hidden Unicode risks.</strong><span>Review source code and text files for Trojan Source bidi overrides, unbalanced scopes, mixed-script identifiers, and UTS #39 confusables locally in your browser.</span></a><a class="link-card" href="../unicode-text-compare/"><strong>Compare two texts to uncover invisible Unicode differences.</strong><span>Compare two strings at the Unicode code-point level to find hidden invisible characters, NFC/NFD/NFKC normalization differences, and UTS #39 confusables.</span></a><a class="link-card" href="../json-localization-checker/"><strong>Inspect JSON localization files for hidden Unicode and bidi bugs.</strong><span>Validate UTF-8 JSON localization files for malformed syntax, duplicate keys, invisible Unicode controls, and bidirectional issues with exact RFC 6901 JSON Pointers.</span></a><a class="link-card" href="../unicode-confusables/"><strong>Detect Unicode confusables, homoglyphs, and mixed-script text.</strong><span>Detect visually confusable Unicode characters, homoglyph spoofing, and mixed-script identifiers using official Unicode UTS #39 v18.0.0 data locally.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">Free, open-source Unicode inspector and text security toolkit. Runs 100% locally in your browser with no uploads, accounts, ads, or analytics.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../invisible-character-detector/">Invisible Character Detector</a></li>
+          <li><a href="../unicode-text-cleaner/">Unicode Text Cleaner</a></li>
+          <li><a href="../bidi-inspector/">Bidirectional RTL Inspector</a></li>
+          <li><a href="../trojan-source-detector/">Trojan Source Detector</a></li>
+          <li><a href="../unicode-text-compare/">Unicode Text Compare</a></li>
+          <li><a href="../json-localization-checker/">JSON Localization Checker</a></li>
+          <li><a href="../unicode-confusables/">Unicode Confusables (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guides & Standards</h3>
+        <ul>
+          <li><a href="../guides/">All Technical Guides</a></li>
+          <li><a href="../guides/invisible-unicode-characters/">Invisible Unicode Characters</a></li>
+          <li><a href="../guides/bidirectional-text-and-rtl-issues/">Bidirectional Text & RTL</a></li>
+          <li><a href="../guides/trojan-source-unicode-security/">Trojan Source Security</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Open Source</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">Report an issue</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">Security Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>100% local processing · Unicode 18.0.0 & UTS #39 v18.0.0 data (Unicode License v3)</span>
+      <span>Python CLI 0.1.0 available separately on GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../core.js?v=3" defer></script>
+<script src="../workbench.js?v=3" defer></script>
+<script src="../engine.js?v=3" defer></script>
+<script src="../app.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Unicode Normalization Explained: NFC vs NFD vs NFKC vs NFKD</title>
+<meta name="description" content="Understand Unicode UAX #15 normalization forms (NFC, NFD, NFKC, NFKD), canonical vs. compatibility equivalence, and when NFKC can change meaning.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/guides/unicode-normalization-nfc-vs-nfkc/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/guides/unicode-normalization-nfc-vs-nfkc/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/guides/unicode-normalization-nfc-vs-nfkc/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Unicode Normalization Explained: NFC vs NFD vs NFKC vs NFKD">
+<meta property="og:description" content="Understand Unicode UAX #15 normalization forms (NFC, NFD, NFKC, NFKD), canonical vs. compatibility equivalence, and when NFKC can change meaning.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/guides/unicode-normalization-nfc-vs-nfkc/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unicode Normalization Explained: NFC vs NFD vs NFKC vs NFKD">
+<meta name="twitter:description" content="Understand Unicode UAX #15 normalization forms (NFC, NFD, NFKC, NFKD), canonical vs. compatibility equivalence, and when NFKC can change meaning.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Unicode Normalization Explained: NFC vs NFKC","description":"Understand Unicode UAX #15 normalization forms (NFC, NFD, NFKC, NFKD), canonical vs. compatibility equivalence, and when NFKC can change meaning.","url":"https://mshjooffice-bit.github.io/bidi-scope/guides/unicode-normalization-nfc-vs-nfkc/","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Bidi Scope","url":"https://mshjooffice-bit.github.io/bidi-scope/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mshjooffice-bit.github.io/bidi-scope/guides/"},{"@type":"ListItem","position":3,"name":"Unicode Normalization Explained: NFC vs NFKC","item":"https://mshjooffice-bit.github.io/bidi-scope/guides/unicode-normalization-nfc-vs-nfkc/"}]}]}</script>
+</head>
+<body data-tool="guide" data-base="../../">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="Primary"><a href="../../invisible-character-detector/">Invisible</a><a href="../../unicode-text-cleaner/">Cleaner</a><a href="../../bidi-inspector/">Bidi RTL</a><a href="../../trojan-source-detector/">Security</a><a href="../../unicode-text-compare/">Compare</a><a href="../../guides/">Guides</a></nav>
+    <div class="header-actions">
+      <a href="../../ar/guides/" lang="ar" hreflang="ar">العربية</a>
+      <button id="theme" type="button">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../">Bidi Scope</a><span aria-hidden="true">/</span>
+    <a href="../../guides/">Guides</a><span aria-hidden="true">/</span>
+    <span>Unicode Normalization Explained: NFC vs NFKC</span>
+  </nav>
+  <article class="prose">
+    <header class="hero">
+      <p class="kicker">Technical Guide · Unicode Standards</p>
+      <h1>Unicode Normalization Explained: NFC vs NFKC</h1>
+      <p class="lead">Why the same accented letter can have two different byte sequences, what NFC, NFD, NFKC, and NFKD actually transform, and why NFKC must never be applied blindly.</p>
+      <div class="actions-row">
+        <a class="btn primary" href="../../unicode-text-cleaner/">Try Unicode Normalization in Cleaner</a>
+      </div>
+    </header>
+    <h2>Canonical equivalence: NFC vs. NFD</h2><p>In Unicode (UAX #15), the character &quot;é&quot; can be stored either as one precomposed code point (U+00E9) or as Latin &quot;e&quot; (U+0065) followed by Combining Acute Accent (U+0301). Both represent the exact same character (canonical equivalence). NFC composes sequences into the shortest canonical form (standard on the web and W3C); NFD decomposes them into base characters plus combining marks (common on macOS HFS+/APFS filenames).</p>
+<h2>Compatibility equivalence: NFKC vs. NFKD</h2><p>Compatibility normalization goes much further than canonical equivalence: it collapses visual or formatting distinctions. For example, NFKC converts superscript &quot;2³&quot; into &quot;23&quot;, ligature &quot;ﬁ&quot; into &quot;fi&quot;, fullwidth &quot;ＡＢＣ&quot; into &quot;ABC&quot;, and Arabic presentation forms into base letters. While useful for search indexing or identifier canonicalization, applying NFKC by default to user content or technical documents can silently change mathematical or semantic meaning.</p>
+<h2>Practical guidance</h2><ul><li>Default to preserving original encoding (&quot;None&quot;) unless you have a specific normalization requirement.</li><li>Prefer NFC when standardizing web text, JSON strings, or cross-platform filenames.</li><li>Use NFKC only deliberately (for example, in search indexes or identifier comparisons) and always review a diff first.</li></ul>
+    <div class="notice-box" style="margin-top:28px">
+      <strong>Inspect your own text locally:</strong>
+      <p class="muted" style="margin:6px 0 12px">All Bidi Scope tools process text strictly inside your browser memory with no uploads or tracking.</p>
+      <a class="btn primary" href="../../unicode-text-cleaner/">Try Unicode Normalization in Cleaner</a>
+    </div>
+  </article>
+  <section class="directory-section">
+  <h2>Other Bidi Scope tools</h2>
+  <div class="link-grid"><a class="link-card" href="../../"><strong>Inspect invisible Unicode characters and text direction safely.</strong><span>Inspect invisible Unicode characters, bidirectional text overrides, Trojan Source risks, UTS #39 confusables, and JSON localization files privately in your browser.</span></a><a class="link-card" href="../../invisible-character-detector/"><strong>Find hidden and invisible Unicode characters in text or code.</strong><span>Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.</span></a><a class="link-card" href="../../unicode-text-cleaner/"><strong>Clean invisible Unicode characters without breaking valid text.</strong><span>Safely remove zero-width spaces, stray BOMs, soft hyphens, and unwanted controls with before/after diff preview and optional NFC/NFD/NFKC normalization.</span></a><a class="link-card" href="../../bidi-inspector/"><strong>Debug bidirectional RTL/LTR text and invisible direction controls.</strong><span>Check Arabic, Hebrew, and mixed RTL/LTR text for unclosed isolates, unmatched PDF/PDI controls, directional overrides, and stored logical character order.</span></a><a class="link-card" href="../../trojan-source-detector/"><strong>Review source code for Trojan Source and hidden Unicode risks.</strong><span>Review source code and text files for Trojan Source bidi overrides, unbalanced scopes, mixed-script identifiers, and UTS #39 confusables locally in your browser.</span></a><a class="link-card" href="../../unicode-text-compare/"><strong>Compare two texts to uncover invisible Unicode differences.</strong><span>Compare two strings at the Unicode code-point level to find hidden invisible characters, NFC/NFD/NFKC normalization differences, and UTS #39 confusables.</span></a><a class="link-card" href="../../json-localization-checker/"><strong>Inspect JSON localization files for hidden Unicode and bidi bugs.</strong><span>Validate UTF-8 JSON localization files for malformed syntax, duplicate keys, invisible Unicode controls, and bidirectional issues with exact RFC 6901 JSON Pointers.</span></a><a class="link-card" href="../../unicode-confusables/"><strong>Detect Unicode confusables, homoglyphs, and mixed-script text.</strong><span>Detect visually confusable Unicode characters, homoglyph spoofing, and mixed-script identifiers using official Unicode UTS #39 v18.0.0 data locally.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">Free, open-source Unicode inspector and text security toolkit. Runs 100% locally in your browser with no uploads, accounts, ads, or analytics.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../invisible-character-detector/">Invisible Character Detector</a></li>
+          <li><a href="../../unicode-text-cleaner/">Unicode Text Cleaner</a></li>
+          <li><a href="../../bidi-inspector/">Bidirectional RTL Inspector</a></li>
+          <li><a href="../../trojan-source-detector/">Trojan Source Detector</a></li>
+          <li><a href="../../unicode-text-compare/">Unicode Text Compare</a></li>
+          <li><a href="../../json-localization-checker/">JSON Localization Checker</a></li>
+          <li><a href="../../unicode-confusables/">Unicode Confusables (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guides & Standards</h3>
+        <ul>
+          <li><a href="../../guides/">All Technical Guides</a></li>
+          <li><a href="../../guides/invisible-unicode-characters/">Invisible Unicode Characters</a></li>
+          <li><a href="../../guides/bidirectional-text-and-rtl-issues/">Bidirectional Text & RTL</a></li>
+          <li><a href="../../guides/trojan-source-unicode-security/">Trojan Source Security</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Open Source</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">Report an issue</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">Security Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>100% local processing · Unicode 18.0.0 & UTS #39 v18.0.0 data (Unicode License v3)</span>
+      <span>Python CLI 0.1.0 available separately on GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../../app.js?v=3" defer></script>
+</body>
+</html>

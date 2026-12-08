@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>كاشف المحارف المخفية وغير المرئية في النصوص — Bidi Scope</title>
+<meta name="description" content="اكشف المسافات الصفرية (ZWSP) والمحارف غير المرئية وعلامات BOM والواصلات اللينة ومسافات NBSP في النصوص والشيفرة محليًا داخل متصفحك.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/ar/invisible-character-detector/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/">
+<link rel="alternate" hreflang="ar" href="https://mshjooffice-bit.github.io/bidi-scope/ar/invisible-character-detector/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/invisible-character-detector/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="كاشف المحارف المخفية وغير المرئية في النصوص — Bidi Scope">
+<meta property="og:description" content="اكشف المسافات الصفرية (ZWSP) والمحارف غير المرئية وعلامات BOM والواصلات اللينة ومسافات NBSP في النصوص والشيفرة محليًا داخل متصفحك.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/ar/invisible-character-detector/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كاشف المحارف المخفية وغير المرئية في النصوص — Bidi Scope">
+<meta name="twitter:description" content="اكشف المسافات الصفرية (ZWSP) والمحارف غير المرئية وعلامات BOM والواصلات اللينة ومسافات NBSP في النصوص والشيفرة محليًا داخل متصفحك.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"كاشف المحارف المخفية وغير المرئية في النصوص — Bidi Scope","url":"https://mshjooffice-bit.github.io/bidi-scope/ar/invisible-character-detector/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser with JavaScript enabled for interactive inspection.","softwareVersion":"3.0.0","inLanguage":"ar","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","description":"اكشف المسافات الصفرية (ZWSP) والمحارف غير المرئية وعلامات BOM والواصلات اللينة ومسافات NBSP في النصوص والشيفرة محليًا داخل متصفحك.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/"},{"@type":"ListItem","position":2,"name":"اكشف المحارف المخفية وغير المرئية في النص أو الشيفرة.","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/invisible-character-detector/"}]}]}</script>
+</head>
+<body data-tool="invisible" data-base="../../" data-level="simple">
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../ar/"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي"><a href="../../ar/invisible-character-detector/" aria-current="page">المحارف المخفية</a><a href="../../ar/unicode-text-cleaner/">التنظيف الآمن</a><a href="../../ar/bidi-inspector/">اتجاه النص</a><a href="../../ar/trojan-source-detector/">الأمان</a><a href="../../ar/unicode-text-compare/">المقارنة</a><a href="../../ar/guides/">الأدلة</a></nav>
+    <div class="header-actions">
+      <a href="../../invisible-character-detector/" lang="en" hreflang="en">English</a>
+      <button id="theme" type="button">المظهر</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="مسار الصفحة"><a href="../../ar/">Bidi Scope</a><span aria-hidden="true">/</span><span>اكشف المحارف المخفية وغير المرئية في النص أو الشيفرة.</span></nav>
+  <section class="hero">
+    <p class="kicker">كاشف المحارف المخفية · تحليل محلي لملفات النص وJSON</p>
+    <h1>اكشف المحارف المخفية وغير المرئية في النص أو الشيفرة.</h1>
+    <p class="lead">أظهر المسافات الصفرية، والواصلات اللينة، والمسافات غير القابلة للكسر، وعلامات BOM، ومحارف الوسوم، وأوامر الاتجاه مع رقم السطر والعمود ورمز Unicode الدقيق.</p>
+    <p class="meta-line">دون حسابات · دون رفع ملفات · دون إعلانات أو تتبع · معالجة محلية 100% داخل متصفحك</p>
+  </section>
+
+  <div class="workspace-bar" role="region" aria-label="وضع مساحة العمل">
+  <div class="tab-group" role="tablist" aria-label="أدوات الفحص">
+    <button id="tab-inspect" class="tab-btn" type="button" role="tab" aria-selected="true">الفاحص الشامل</button>
+    <button id="tab-clean" class="tab-btn" type="button" role="tab" aria-selected="false">التنظيف الآمن</button>
+    <button id="tab-compare" class="tab-btn" type="button" role="tab" aria-selected="false">مقارنة النصوص</button>
+    <button id="tab-security" class="tab-btn" type="button" role="tab" aria-selected="false">الأمان والتشابه</button>
+  </div>
+  <div class="tab-group" role="tablist" aria-label="مستوى التفاصيل">
+    <button id="level-simple" class="tab-btn" type="button" role="tab" aria-selected="true">وضع مبسط</button>
+    <button id="level-dev" class="tab-btn" type="button" role="tab" aria-selected="false">وضع المطورين</button>
+  </div>
+</div>
+
+<div id="workspace-inspect">
+  <section class="panel" aria-labelledby="input-title">
+    <div class="panel-head">
+      <h2 id="input-title">1. أدخل النص أو اختر الملفات</h2>
+      <span class="muted">حتى 10 ملفات · 1 ميبيبايت لكل ملف · 5 ميبيبايت إجمالًا · TXT وJSON وCSV وMD وHTML وXML وJS وTS وPY وCSS وYAML</span>
+    </div>
+
+    <div class="filebox" id="drop">
+      <input id="files" type="file" multiple accept=".txt,.json,.csv,.md,.html,.htm,.xml,.js,.mjs,.cjs,.ts,.tsx,.py,.css,.yaml,.yml,text/plain,application/json" hidden>
+      <div class="filebox-row">
+        <button id="pick" type="button" class="btn">اختر ملفات</button>
+        <span id="file-summary" class="muted" role="status">لم يتم تحديد أي ملفات</span>
+      </div>
+      <p class="hint">اسحب ملفات النص أو JSON أو الشيفرة هنا على الكمبيوتر. تُعامل الملفات كنصوص غير موثوقة ولا يُنفّذ أي كود منها.</p>
+      <ul id="file-list"></ul>
+    </div>
+
+    <label for="paste">أو ألصق النص أو JSON أو الشيفرة مباشرة</label>
+    <textarea id="paste" dir="auto" rows="5" spellcheck="false" autocomplete="off" maxlength="1048576" placeholder="ألصق النص أو ملف JSON هنا للفحص محليًا..."></textarea>
+
+    <div class="settings-grid">
+      <div>
+        <label for="mode">صيغة المدخل</label>
+        <select id="mode">
+          <option value="auto">تلقائي (حسب امتداد الملف)</option>
+          <option value="text">نص عادي / شيفرة</option>
+          <option value="json">JSON</option>
+        </select>
+        <p class="hint">يتعامل الوضع التلقائي مع النص الملصق بوصفه نصًا عاديًا ما لم تختَر JSON.</p>
+      </div>
+      <div class="check-list">
+        <label class="check"><input id="opt-confusables" type="checkbox"><span>تفعيل فحص المحارف المتشابهة (UTS #39 v18.0.0)</span></label>
+        <label class="check dev-only"><input id="strict" type="checkbox"><span>التنبيه أيضًا إلى التضمين القديم (LRE/RLE)</span></label>
+        <label class="check dev-only"><input id="keys" type="checkbox"><span>فحص مفاتيح JSON بالإضافة إلى القيم</span></label>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn primary" id="scan" type="button">افحص المحتوى</button>
+      <button class="btn" id="demo" type="button">تحميل مثال لمحارف مخفية</button>
+      <button class="btn" id="clear" type="button">مسح الكل</button>
+      <button class="btn danger" id="cancel-scan" type="button" hidden>إلغاء الفحص</button>
+    </div>
+
+    <div class="examples-row">
+      <span>أمثلة تفاعلية آمنة:</span>
+      <button class="example-btn" type="button" data-example="invisible">محارف مخفية + رموز تعبيرية</button>
+      <button class="example-btn" type="button" data-example="bidi">عربي وإنجليزي مختلط</button>
+      <button class="example-btn" type="button" data-example="trojan">مثال Trojan Source</button>
+      <button class="example-btn" type="button" data-example="confusables">محارف متشابهة UTS #39</button>
+      <button class="example-btn" type="button" data-example="json">ملف ترجمة JSON</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="results-title">
+    <div class="panel-head">
+      <h2 id="results-title">2. مراجعة النتائج</h2>
+      <div class="actions-row" style="margin-top:0">
+        <button id="copy-report" class="btn dev-only" type="button" disabled>نسخ التقرير</button>
+        <button id="export" class="btn" type="button" disabled>تنزيل تقرير JSON</button>
+      </div>
+    </div>
+    <p id="status" class="muted" role="status" aria-live="polite">اختر ملفات أو ألصق نصًا للفحص محليًا.</p>
+    <div id="stats" class="stats-grid" hidden></div>
+
+    <div id="filter-bar" class="filter-bar" hidden>
+      <input id="result-search" type="search" placeholder="ابحث برمز Unicode أو الاسم أو القاعدة..." aria-label="بحث في النتائج">
+      <select id="filter" aria-label="تصفية حسب الفئة">
+        <option value="all">جميع الفئات</option>
+        <option value="invisible">المحارف المخفية</option>
+        <option value="bidi">سياسات اتجاه النص</option>
+        <option value="security">الأمان والتشابه</option>
+        <option value="zero-width">محارف صفرية ووسوم</option>
+        <option value="space">المسافات الخاصة</option>
+      </select>
+      <select id="sev-filter" aria-label="تصفية حسب درجة المراجعة">
+        <option value="all">جميع المستويات</option>
+        <option value="caution">مراجعة عالية</option>
+        <option value="review">للمراجعة</option>
+        <option value="info">معلوماتي</option>
+      </select>
+    </div>
+
+    <div id="results"></div>
+    <p class="hint">النتائج إشارات للمراجعة وليست إثباتًا لمحتوى خبيث، كما أن خلو النص منها لا يعد شهادة أمان مطلقة. التقارير المصدرة لا تتضمن مقتطفات النص لكنها تحتوي أسماء الملفات ومسارات JSON.</p>
+  </section>
+</div>
+
+<div id="workspace-clean">
+  <section class="panel" id="clean-panel" aria-labelledby="repair-title">
+    <div class="panel-head">
+      <h2 id="repair-title">3. تنظيف وتنقيح نسخة بأمان (اختياري)</h2>
+      <button id="cl-reset" class="btn" type="button">إعادة ضبط الخيارات</button>
+    </div>
+    <p class="muted">اختر بدقة أنواع المحارف المراد إزالتها أو استبدالها. يحمي التنظيف افتراضيًا تشكيل العربية ومحارف الوصل الصحيحة والرموز التعبيرية ولا يعدّل مفاتيح JSON أو ملفك الأصلي.</p>
+
+    <div class="settings-grid">
+      <div class="check-list">
+        <label class="check"><input id="cl-zw" type="checkbox" checked><span>إزالة المسافات الصفرية والواصلات اللينة ووسوم التخفي الزائدة (ZWSP, WJ, SHY)</span></label>
+        <label class="check"><input id="cl-mid-bom" type="checkbox" checked><span>إزالة علامة BOM في منتصف النص</span></label>
+        <label class="check"><input id="cl-bidi-scopes" type="checkbox"><span>إزالة محارف نطاقات الاتجاه (LRE/RLE/LRO/RLO/PDF/LRI/RLI/FSI/PDI)</span></label>
+        <label class="check"><input id="cl-spaces" type="checkbox"><span>تحويل المسافات غير القياسية (NBSP/NNBSP) إلى مسافة عادية</span></label>
+        <label class="check"><input id="cl-controls" type="checkbox"><span>إزالة محارف التحكم غير المطبوعة (C0/C1)</span></label>
+      </div>
+      <div class="check-list">
+        <label class="check"><input id="cl-protect" type="checkbox" checked><span><strong>حماية تشكيل العربية ومحارف الوصل الصحيحة والرموز التعبيرية (موصى به)</strong></span></label>
+        <label class="check dev-only"><input id="cl-lead-bom" type="checkbox"><span>إزالة علامة BOM في بداية الملف</span></label>
+        <label class="check dev-only"><input id="cl-bidi-marks" type="checkbox"><span>إزالة علامات الاتجاه (LRM/RLM/ALM — قد تغير موضع الترقيم)</span></label>
+        <label class="check dev-only"><input id="cl-joiners" type="checkbox"><span>إزالة محارف الوصل غير المحمية (ZWJ/ZWNJ)</span></label>
+        <label class="check dev-only"><input id="cl-vs" type="checkbox"><span>إزالة محددات المتغيرات (قد تغير مظهر الرموز التعبيرية)</span></label>
+
+        <label for="cl-norm">تطبيع Unicode (اختياري — UAX #15)</label>
+        <select id="cl-norm">
+          <option value="none" selected>دون تطبيع — الحفاظ على الأصل (افتراضي)</option>
+          <option value="NFC">NFC — التركيب المعياري (مناسب للويب)</option>
+          <option value="NFD">NFD — التفكيك المعياري</option>
+          <option value="NFKC">NFKC — التركيب التوافقي (تنبيه: قد يغير المعنى)</option>
+          <option value="NFKD">NFKD — التفكيك التوافقي (تنبيه: قد يغير المعنى)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="repair-file">المدخل المراد تنظيفه</label>
+    <select id="repair-file" disabled></select>
+    <div class="actions-row">
+      <button id="preview" class="btn primary" type="button" disabled>معاينة التنظيف</button>
+    </div>
+    <div id="repair-result" aria-live="polite"></div>
+  </section>
+</div>
+
+<div id="workspace-compare" hidden>
+  <section class="panel" aria-labelledby="compare-title">
+    <h2 id="compare-title">مقارنة نصين على مستوى Unicode</h2>
+    <p class="muted">اكتشف الفروق الخفية بين نصين متطابقين ظاهريًا: المحارف غير المرئية، واختلافات التطبيع (NFC/NFD/NFKC)، والمحارف المتشابهة بصريًا وفق UTS #39.</p>
+    <div class="two-col">
+      <div>
+        <label for="cmp-a">النص الأول</label>
+        <textarea id="cmp-a" dir="auto" rows="6" spellcheck="false" autocomplete="off" placeholder="ألصق النص الأول..."></textarea>
+      </div>
+      <div>
+        <label for="cmp-b">النص الثاني</label>
+        <textarea id="cmp-b" dir="auto" rows="6" spellcheck="false" autocomplete="off" placeholder="ألصق النص الثاني..."></textarea>
+      </div>
+    </div>
+    <div class="actions-row">
+      <button id="cmp-run" class="btn primary" type="button">قارن النصين</button>
+      <button id="cmp-demo" class="btn" type="button">مثال تشابه مخفي</button>
+      <button id="cmp-swap" class="btn" type="button">تبديل</button>
+      <button id="cmp-clear" class="btn" type="button">مسح</button>
+    </div>
+    <div id="cmp-result" aria-live="polite" style="margin-top:16px"></div>
+  </section>
+</div>
+
+  <section class="directory-section prose">
+    
+    <h2>المحارف التي يرصدها الكاشف</h2>
+    <p>يفحص الكاشف المسافة الصفرية (U+200B)، ومنع الوصل (U+200C)، والوصل الصفري (U+200D)، وواصل الكلمة (U+2060)، والواصلة اللينة (U+00AD)، وعلامة BOM (U+FEFF)، والمسافة غير القابلة للكسر (U+00A0)، والمسافات الطباعية الخاصة، ومحددات المتغيرات، ومحارف الوسوم، وجميع محارف اتجاه النص.</p>
+  
+    <h2>تقييم واعٍ بالسياق دون تهويل</h2>
+    <p>يميز Bidi Scope بين المحارف الزائدة التي تنتقل عند النسخ من المستندات أو أدوات الذكاء الاصطناعي، وبين المحارف المشروعة مثل ZWNJ في العربية والفارسية وZWJ داخل الرموز التعبيرية المركبة، فيصنف الأخيرة كمعلوماتية وليست أخطاء.</p>
+  
+  </section>
+
+  <section class="directory-section">
+  <h2>أدلة تقنية ذات صلة</h2>
+  <div class="link-grid"><a class="link-card" href="../../ar/guides/invisible-unicode-characters/"><strong>ما هي محارف Unicode المخفية وغير المرئية؟</strong><span>دليل عملي يوضح لماذا توجد المحارف غير المرئية في معيار Unicode، وكيف تفرّق بين المحارف اللغوية الضرورية والمحارف الزائدة التي تعطّل النصوص والشيفرة.</span></a><a class="link-card" href="../../ar/guides/remove-zero-width-spaces-safely/"><strong>كيفية كشف وإزالة المسافات الصفرية بأمان دون إفساد العربية</strong><span>تعرّف على الطريقة الصحيحة لتنظيف النصوص المنسوخة من المستندات أو أدوات الذكاء الاصطناعي دون حذف تشكيل العربية أو إتلاف الرموز التعبيرية.</span></a><a class="link-card" href="../../ar/guides/bidirectional-text-and-rtl-issues/"><strong>فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية</strong><span>لماذا تنقلب الأقواس وعلامات الترقيم عند خلط العربية والإنجليزية؟ وكيف تستخدم محارف العزل الحديثة (LRI/RLI/FSI + PDI) بأمان في التطبيقات وملفات الترجمة.</span></a></div>
+</section>
+  <section class="directory-section">
+  <h2>أدوات Bidi Scope الأخرى</h2>
+  <div class="link-grid"><a class="link-card" href="../../ar/"><strong>افحص محارف Unicode المخفية ومشكلات اتجاه النص بأمان.</strong><span>افحص محارف Unicode المخفية، وأوامر عكس الاتجاه، ومؤشرات Trojan Source، والمحارف المتشابهة، وملفات JSON محليًا في متصفحك مجانًا دون رفع بيانات.</span></a><a class="link-card" href="../../ar/unicode-text-cleaner/"><strong>نظّف النصوص من المحارف المخفية دون إفساد العربية أو الرموز التعبيرية.</strong><span>أزل المسافات الصفرية والمحارف المخفية الزائدة مع معاينة قبل وبعد وخيارات تطبيع Unicode، مع حماية تشكيل العربية والرموز التعبيرية ومحارف الوصل.</span></a><a class="link-card" href="../../ar/bidi-inspector/"><strong>افحص اتجاه النصوص العربية والإنجليزية وحل مشكلات RTL بدقة.</strong><span>افحص النصوص العربية والمختلطة (RTL/LTR) لاكتشاف نطاقات العزل غير المغلقة وأوامر فرض الاتجاه وفحص الترتيب المخزن للمحارف محليًا.</span></a><a class="link-card" href="../../ar/trojan-source-detector/"><strong>راجع الشيفرة البرمجية لاكتشاف مؤشرات Trojan Source وتضليل Unicode.</strong><span>راجع ملفات الشيفرة والنصوص لاكتشاف مؤشرات Trojan Source وأوامر عكس الاتجاه وخلط أنظمة الكتابة والمحارف المتشابهة وفق UTS #39 محليًا.</span></a><a class="link-card" href="../../ar/unicode-text-compare/"><strong>قارن بين نصين واكشف الفروق المخفية غير الظاهرة بالعين.</strong><span>قارن نصين على مستوى نقاط ترميز Unicode لاكتشاف المحارف المخفية واختلافات التطبيع (NFC/NFD/NFKC) والمحارف المتشابهة بصريًا محليًا.</span></a><a class="link-card" href="../../ar/json-localization-checker/"><strong>افحص ملفات ترجمة JSON لاكتشاف المحارف المخفية وأخطاء الاتجاه.</strong><span>افحص ملفات ترجمة JSON لاكتشاف المفاتيح المكررة وJSON التالف والمحارف المخفية ومشكلات اتجاه النص مع مسار JSON Pointer الدقيق محليًا.</span></a><a class="link-card" href="../../ar/unicode-confusables/"><strong>اكشف المحارف المتشابهة بصريًا وخلط أنظمة الكتابة في النصوص والمعرّفات.</strong><span>اكشف المحارف المتشابهة بصريًا (Homoglyphs) وخلط الحروف اللاتينية مع السيريلية أو اليونانية اعتمادًا على بيانات Unicode UTS #39 v18.0.0 الرسمية محليًا.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">أداة مجانية ومفتوحة المصدر لفحص Unicode والمحارف المخفية واتجاه النصوص. تعمل محليًا 100% داخل متصفحك دون رفع بيانات أو حسابات أو تتبع.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأدوات</h3>
+        <ul>
+          <li><a href="../../ar/invisible-character-detector/">كاشف المحارف المخفية</a></li>
+          <li><a href="../../ar/unicode-text-cleaner/">تنظيف النصوص بأمان</a></li>
+          <li><a href="../../ar/bidi-inspector/">فاحص اتجاه النص</a></li>
+          <li><a href="../../ar/trojan-source-detector/">فاحص Trojan Source</a></li>
+          <li><a href="../../ar/unicode-text-compare/">مقارنة النصوص</a></li>
+          <li><a href="../../ar/json-localization-checker/">فاحص ملفات JSON</a></li>
+          <li><a href="../../ar/unicode-confusables/">المحارف المتشابهة (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>الأدلة والمعايير</h3>
+        <ul>
+          <li><a href="../../ar/guides/">جميع الأدلة التقنية</a></li>
+          <li><a href="../../ar/guides/invisible-unicode-characters/">المحارف المخفية في Unicode</a></li>
+          <li><a href="../../ar/guides/bidirectional-text-and-rtl-issues/">اتجاه النصوص المختلطة وRTL</a></li>
+          <li><a href="../../ar/guides/trojan-source-unicode-security/">أمان الشيفرة وTrojan Source</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>المصدر المفتوح</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">ترخيص MIT</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">الإبلاغ عن مشكلة</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">سياسة الأمان</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>معالجة محلية 100% · بيانات Unicode 18.0.0 وUTS #39 v18.0.0 (ترخيص Unicode v3)</span>
+      <span>أداة سطر أوامر Python 0.1.0 متاحة بشكل مستقل على GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../../core.js?v=3" defer></script>
+<script src="../../workbench.js?v=3" defer></script>
+<script src="../../engine.js?v=3" defer></script>
+<script src="../../app.js?v=3" defer></script>
+</body>
+</html>

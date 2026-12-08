@@ -1,0 +1,19 @@
+{
+  "name": "bidi-scope",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Free open-source Unicode bidirectional control inspector for UTF-8 and JSON localization files.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build:confusables": "node scripts/build-confusables.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "build": "node scripts/build-site.mjs && node --check server.js && node --check docs/core.js && node --check docs/workbench.js && node --check docs/engine.js && node --check docs/worker.js && node --check docs/app.js && node --check docs/data/confusables.js",
+    "lint": "node --check server.js && node --check docs/core.js && node --check docs/workbench.js && node --check docs/engine.js && node --check docs/worker.js && node --check docs/app.js && node --check docs/data/confusables.js",
+    "test": "node --test tests/web.test.cjs tests/engine-v3.test.cjs tests/seo-and-site.test.cjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

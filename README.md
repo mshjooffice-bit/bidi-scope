@@ -1,85 +1,114 @@
-# Bidi Scope
+# Bidi Scope — Unicode Inspector & Text Security Toolkit
 
-[العربية](README.ar.md) · **[Open the free web tool](https://mshjooffice-bit.github.io/bidi-scope/)**
+[العربية](README.ar.md) · **[Open Bidi Scope Web App](https://mshjooffice-bit.github.io/bidi-scope/)**
 
-## Web edition 2.0
+Bidi Scope is a free, open-source (MIT) toolkit for inspecting invisible Unicode characters, bidirectional text controls (RTL/LTR), Trojan Source indicators, official UTS #39 confusable characters, and UTF-8 / JSON localization files.
 
-Inspect invisible Unicode directional controls in plain text and JSON localization files. No installation, packages, accounts, uploads or analytics. HTML, CSS and JavaScript are served statically; selected content is processed in memory in your browser. MIT licensed.
+Everything runs **100% locally in your browser** — no accounts, no file uploads, no ads, no analytics, no external runtime CDNs, and no paid APIs.
 
-- English and Arabic interface with RTL, localized file selection/status/error messages, and light/dark theme. The operating system's file picker itself follows device language.
-- Batch selection, drag and drop, remove individual files, or paste text. Auto mode uses file extension (pasted content defaults to plain text).
-- Optional JSON key inspection, counts for all supported directional controls (including non-error marks), rule filtering, code-point offsets, decoded line/column positions, and locally displayed snippets with named invisible controls. Ordinary Arabic/Hebrew, marks, joiners and balanced isolates are not policy findings by default.
-- Download schema-version-2 JSON reports. Text snippets are not exported; filenames and JSON pointers can disclose private names, so keep reports private.
-- **Optional normalization:** remove *all* directional scope controls (including balanced scopes) from text or JSON string values after previewing a sample near the first change. JSON keys, numeric lexemes, whitespace, unrelated escapes, direction marks, ordinary characters and joiners are preserved. Original files are never modified. This is not a semantic or guaranteed repair: stripping controls may change visual meaning, so review the downloaded copy. JSON keys are reported but never automatically altered. Do not use normalized source code without reviewing the effects.
+![Bidi Scope 3.0 Overview](docs/assets/og-card.svg)
 
-Limits: 10 inputs / 5 MiB total, 1 MiB per input, 128 JSON nesting levels, 125 directional scopes, 512 code-point pointers and 200 retained findings per input; counts include omitted findings. Invalid UTF-8, duplicate JSON keys and malformed JSON fail explicitly. Line/column are one-based within decoded text or JSON strings, not JSON source lines. Offsets are zero-based Unicode code points. No complete Unicode layout analysis, automatic semantic repair or security certification.
+---
 
-To run locally, serve `docs/` with a static file server, e.g. `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open `http://127.0.0.1:8000/`. GitHub Pages uses `main` → `/docs`.
+## Web Edition 3.0 — Key Capabilities
 
-Tests: `node --test tests/web.test.cjs` (includes the new workbench suite), Python tests below. Web 2.0 does not change the Python CLI version (0.1.0).
+- **Invisible Character Inspector**: Detects Zero Width Space (`U+200B`), ZWNJ (`U+200C`), ZWJ (`U+200D`), BOM (`U+FEFF` start and mid-string), Word Joiner (`U+2060`), Soft Hyphen (`U+00AD`), Non-Breaking Spaces (`U+00A0`, `U+202F`, `U+2000–U+200A`), Variation Selectors (`VS1–VS16` & Supplement), Unicode Tag characters (`U+E0000–U+E007F`), non-whitespace C0/C1 controls, and all UAX #9 directional controls — displaying official Unicode 18.0.0 names, General Categories, positions, likely causes, and context-aware review levels.
+- **Bidirectional Text Inspector (UAX #9 policy subset)**: Preserves all V2.0 rules (`directional-override`, optional `legacy-embedding`, `unmatched-pdf`, `unmatched-pdi`, `implicit-embedding-close`, `unclosed-scope`), detects mixed RTL/LTR lines, and provides a **Stored Logical Order Inspector** showing memory order and active directional scope depth.
+- **Safe, Selective Unicode Text Cleaner**: Independent opt-in checkboxes per character category, live before/after diff preview, counts of removed/replaced/protected characters, copy/download cleaned copy, and optional Unicode normalization (`None` default; `NFC`, `NFD`, `NFKC`, `NFKD` opt-in). Protects Arabic diacritics (Tashkeel), legitimate Arabic/Persian shaping joiners, and Emoji ZWJ sequences by default. Never modifies original files or JSON keys.
+- **Trojan Source & Official UTS #39 Confusables Review**: Screens text and source files (`.txt`, `.json`, `.csv`, `.md`, `.html`, `.xml`, `.js`, `.ts`, `.py`, `.css`, `.yaml`) as untrusted plain text for directional overrides, unbalanced scopes, non-flag Unicode tags, invisible characters inside identifiers, mixed-script identifiers, and identifier skeleton collisions using all **6,712 official mappings** from Unicode UTS #39 `confusables.txt` v18.0.0 (lazy-loaded locally on demand).
+- **Unicode Text Compare**: Side-by-side code-point comparison showing UTF-8 bytes, UTF-16 code units, Unicode code points, grapheme clusters (`Intl.Segmenter`), invisible character deltas, normalization equivalence (`NFC`/`NFD`/`NFKC`/`NFKD`), and UTS #39 confusable skeleton equivalence.
+- **JSON & Localization Inspector (RFC 8259 & RFC 6901)**: Rejects malformed JSON, invalid UTF-8, and duplicate member names; inspects values independently with optional key scanning; reports exact RFC 6901 JSON Pointers; cleans string values non-destructively while preserving keys, numeric lexemes, whitespace, and unrelated escapes.
+- **International, Accessible & Fast**: Dedicated English (`/`) and native Arabic RTL (`/ar/`) tool pages and technical guides, light/dark theme, Simple vs. Developer workspace views, local Web Worker offloading for files > 64 KiB with Cancel support, and zero runtime external dependencies.
 
-## Python CLI
+### Dedicated Web Tools
 
-A small, offline Python command-line checker for directional formatting controls in UTF-8 text and JSON localization **values**. It helps reviewers detect unmatched directional scopes and review explicit direction overrides without printing the text being checked. It is a policy linter, not a Unicode rendering engine or a security scanner.
+| Tool | English URL | Arabic URL |
+|---|---|---|
+| Full Toolkit Workspace | `/` | `/ar/` |
+| Invisible Character Detector | `/invisible-character-detector/` | `/ar/invisible-character-detector/` |
+| Unicode Text Cleaner | `/unicode-text-cleaner/` | `/ar/unicode-text-cleaner/` |
+| Bidirectional RTL Inspector | `/bidi-inspector/` | `/ar/bidi-inspector/` |
+| Trojan Source Detector | `/trojan-source-detector/` | `/ar/trojan-source-detector/` |
+| Unicode Text Compare | `/unicode-text-compare/` | `/ar/unicode-text-compare/` |
+| JSON Localization Checker | `/json-localization-checker/` | `/ar/json-localization-checker/` |
+| Unicode Confusables (UTS #39) | `/unicode-confusables/` | `/ar/unicode-confusables/` |
+| Technical Guides | `/guides/` | `/ar/guides/` |
 
-## Quick start
+---
 
-Python 3.9+; standard library only. No installation required.
+## Standards & Data Attribution
+
+- **Unicode Standard 18.0.0**: UAX #9 (Bidirectional Algorithm — policy subset), UAX #15 (Normalization Forms), UAX #29 (Text Segmentation), UTS #39 (Unicode Security Mechanisms).
+- **UTS #39 Confusables Dataset**: Compiled into `docs/data/confusables.js` directly from official `https://www.unicode.org/Public/security/latest/confusables.txt` (Version 18.0.0, Date: 2026-08-06, 6,712 entries). Distributed under the [Unicode License v3](https://www.unicode.org/terms_of_use.html), Copyright © 1991–2026 Unicode, Inc.
+- **JSON Processing**: RFC 8259 & RFC 6901 (JSON Pointer).
+
+---
+
+## Running Locally & Rebuilding Static Assets
+
+The published GitHub Pages site lives entirely in `docs/` and requires **no server-side runtime or build step on GitHub Pages**.
+
+### Preview locally with Node.js (Express preview server)
+```sh
+npm install
+npm run dev
+# Opens local preview at http://localhost:3000/ and http://localhost:3000/bidi-scope/
+```
+
+### Preview locally with Python (zero npm dependencies)
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+# Open http://127.0.0.1:8000/
+```
+
+### Rebuild static pages or UTS #39 dataset
+```sh
+npm run build:confusables   # Rebuilds docs/data/confusables.js from scripts/vendor/confusables.txt
+npm run build:site          # Rebuilds all EN/AR HTML pages, 404.html, and sitemap.xml into docs/
+npm run build               # Rebuilds site + syntax-checks all scripts
+```
+
+### Run all tests
+```sh
+python3 -m unittest discover -s tests -v   # Python CLI tests (28 tests)
+npm test                                    # V2 backward-compat + V3 engine + SEO tests (88 tests)
+```
+
+---
+
+## Python CLI (`bidi_scope.py` — Version 0.1.0)
+
+> **Web 3.0 vs. Python CLI 0.1.0**: Web 3.0 adds the Invisible Character Inspector, Flexible Safe Cleaner, Trojan Source & UTS #39 Confusables review, and Unicode Text Compare in the browser. The standalone Python CLI remains at **version 0.1.0** with full backward compatibility for CI/terminal bidirectional policy linting.
+
+Python 3.9+, standard library only, zero dependencies:
 
 ```sh
 python3 bidi_scope.py locales/ar.json
 python3 bidi_scope.py message.txt --json
 python3 bidi_scope.py locales/ar.json --forbid-embeddings
 python3 bidi_scope.py - --mode json --json < locales/ar.json
-python3 -m unittest discover -s tests -v
 ```
 
-Example: the JSON string below opens an isolate without closing it.
+Exit codes: `0` (clean), `1` (policy findings detected), `2` (invalid input, read error, or resource limit).
 
-```json
-{"greeting":"Hello \u2067world"}
-```
+---
 
-The report identifies `/greeting`, code-point offset 6, and `U+2067` (`unclosed-scope`). It does not reproduce the string value. **JSON keys appear in JSON Pointers; do not share reports if keys contain private information.** Reported paths and control codes are JSON-escaped in both output formats.
+## Limits, Scope & Privacy
 
-## Rules
+- **Processing Limits**: Up to 10 inputs, 1 MiB per input, 5 MiB total batch; 128 JSON nesting levels; 125 active directional scopes; 512 code-point JSON pointers; 200 retained findings per category (full counts always reported).
+- **Privacy**: Selected files and pasted text stay strictly inside browser memory and are never uploaded or saved to `localStorage`/`IndexedDB`. Only optional non-sensitive UI theme preference (`light`/`dark`) is stored locally. Exported JSON reports omit raw text snippets by default, but include filenames and JSON pointers — keep confidential reports private.
+- **Honest Scope**: Bidi Scope is a policy linter and Unicode inspector, not a full UAX #9 layout rendering engine, semantic compiler analyzer, or AI authorship detector. Findings are review signals, not proof of malicious intent, and a clean result is not an absolute security certification.
+- **Reusable Core Engine**: `docs/engine.js` has zero DOM dependencies and is structured for reuse in Node.js, Web Workers, or future editor extensions (such as VS Code).
 
-| Rule | Meaning |
-|---|---|
-| `directional-override` | LRO or RLO requires review, even when balanced. |
-| `legacy-embedding` | Optional policy flags LRE and RLE. |
-| `unmatched-pdf` | PDF without a currently active embedding/override at the top of its scope. |
-| `unmatched-pdi` | PDI with no active isolate. |
-| `implicit-embedding-close` | A PDI closes an embedding inside its isolate without an explicit PDF; review this intentionally stricter policy. |
-| `unclosed-scope` | An opener remains at a paragraph boundary or end of the string. |
+---
 
-Balanced isolates and ordinary Arabic/Hebrew text are allowed. ALM, LRM, RLM, ZWJ and ZWNJ are not errors. The stricter scope-pairing policy can flag text that a Unicode implementation renders legitimately. Paragraph boundaries use Unicode bidi class B; U+2028 is not treated as a paragraph boundary.
+## Contributing, Security & License
 
-## Exit codes and limits
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Security Policy**: See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting.
+- **Changelog**: See [CHANGELOG.md](CHANGELOG.md).
+- **License**: [MIT License](LICENSE). Unicode UTS #39 data in `docs/data/confusables.js` is distributed under the Unicode License v3.
 
-- `0`: complete, no policy findings.
-- `1`: complete, at least one finding.
-- `2`: invalid input, read error or policy resource limit; not a clean scan.
-
-The checker reads at most 1 MiB plus one byte, accepts UTF-8 with an optional BOM, limits active directional scopes to 125 and JSON Pointer length to 512 code points, and retains at most 1,000 findings by default (`--max-findings 1..10000`). It counts omitted findings. A limit failure yields an incomplete error rather than a clean report. JSON duplicate member names and nonstandard numeric constants are rejected. Offsets are zero-based Unicode code points, relative to the decoded string (not bytes or JSON source positions).
-
-## Scope and privacy
-
-- Text mode inspects the complete input; JSON mode checks string values, not member names.
-- JSON mode scans each value separately and uses RFC 6901 pointer escaping.
-- Does not render text, inspect HTML/ICU syntax, analyze source-code semantics, evaluate Unicode embedding levels, or certify visual correctness or security.
-- No network requests, third-party dependencies, telemetry, file edits, or uploads. Only explicitly selected input is read; reports go to stdout/stderr.
-- Intended for local developer review and CI. Treat findings as review signals, not proof of malicious intent.
-- Tested on Linux with Python 3.13.5 in the development environment; other platforms/versions are not yet verified.
-
-## References
-
-- [Unicode Bidirectional Algorithm (UAX #9)](https://www.unicode.org/reports/tr9/)
-- [W3C: Unicode controls for bidi text](https://www.w3.org/International/questions/qa-bidi-unicode-controls.en)
-- [RFC 6901: JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901)
-
-## Development and support
-
-Report reproducible problems with synthetic examples. Please do not include confidential localization strings in issue reports. Funding information will be added only after the maintainer provides an approved payment link.
-
-MIT licensed. Web 2.0 is maintained separately from the Python CLI.
+### Suggested GitHub Repository Metadata (for owner review)
+- **Description**: `Free, open-source Unicode inspector & text security toolkit. Detect invisible characters, RTL/LTR bidi overrides, Trojan Source risks, UTS #39 confusables, and JSON localization issues locally in your browser.`
+- **Topics**: `unicode`, `invisible-characters`, `unicode-security`, `bidi`, `rtl`, `trojan-source`, `text-inspector`, `json-localization`, `developer-tools`, `privacy`, `open-source`

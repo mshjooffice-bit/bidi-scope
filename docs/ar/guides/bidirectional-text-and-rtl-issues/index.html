@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية (UAX #9)</title>
+<meta name="description" content="دليل عملي لحل مشكلات اتجاه النص العربي والإنجليزي المختلط، والفرق بين محارف العزل الحديثة والتضمين القديم، وتجنب تسرب الاتجاه.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/bidirectional-text-and-rtl-issues/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/">
+<link rel="alternate" hreflang="ar" href="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/bidirectional-text-and-rtl-issues/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/guides/bidirectional-text-and-rtl-issues/">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية (UAX #9)">
+<meta property="og:description" content="دليل عملي لحل مشكلات اتجاه النص العربي والإنجليزي المختلط، والفرق بين محارف العزل الحديثة والتضمين القديم، وتجنب تسرب الاتجاه.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/bidirectional-text-and-rtl-issues/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية (UAX #9)">
+<meta name="twitter:description" content="دليل عملي لحل مشكلات اتجاه النص العربي والإنجليزي المختلط، والفرق بين محارف العزل الحديثة والتضمين القديم، وتجنب تسرب الاتجاه.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../../../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية","description":"دليل عملي لحل مشكلات اتجاه النص العربي والإنجليزي المختلط، والفرق بين محارف العزل الحديثة والتضمين القديم، وتجنب تسرب الاتجاه.","url":"https://mshjooffice-bit.github.io/bidi-scope/ar/guides/bidirectional-text-and-rtl-issues/","inLanguage":"ar","datePublished":"2026-12-07","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Bidi Scope","url":"https://mshjooffice-bit.github.io/bidi-scope/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/"},{"@type":"ListItem","position":2,"name":"الأدلة","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/guides/"},{"@type":"ListItem","position":3,"name":"فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/guides/bidirectional-text-and-rtl-issues/"}]}]}</script>
+</head>
+<body data-tool="guide" data-base="../../../">
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../ar/"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي"><a href="../../../ar/invisible-character-detector/">المحارف المخفية</a><a href="../../../ar/unicode-text-cleaner/">التنظيف الآمن</a><a href="../../../ar/bidi-inspector/">اتجاه النص</a><a href="../../../ar/trojan-source-detector/">الأمان</a><a href="../../../ar/unicode-text-compare/">المقارنة</a><a href="../../../ar/guides/">الأدلة</a></nav>
+    <div class="header-actions">
+      <a href="../../../guides/bidirectional-text-and-rtl-issues/" lang="en" hreflang="en">English</a>
+      <button id="theme" type="button">المظهر</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="مسار الصفحة">
+    <a href="../../../ar/">Bidi Scope</a><span aria-hidden="true">/</span>
+    <a href="../../../ar/guides/">الأدلة</a><span aria-hidden="true">/</span>
+    <span>فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية</span>
+  </nav>
+  <article class="prose">
+    <header class="hero">
+      <p class="kicker">دليل تقني · معايير Unicode</p>
+      <h1>فهم اتجاه النصوص المختلطة وحل مشكلات RTL والعربية</h1>
+      <p class="lead">لماذا تنقلب الأقواس وعلامات الترقيم عند خلط العربية والإنجليزية؟ وكيف تستخدم محارف العزل الحديثة (LRI/RLI/FSI + PDI) بأمان في التطبيقات وملفات الترجمة.</p>
+      <div class="actions-row">
+        <a class="btn primary" href="../../../ar/bidi-inspector/">افتح فاحص اتجاه النص العربي</a>
+      </div>
+    </header>
+    <h2>الترتيب المخزن مقابل طريقة العرض المرئية</h2><p>يُخزَّن النص في الذاكرة بترتيب القراءة المنطقي دائمًا، ثم يتولى محرك العرض تطبيق خوارزمية الاتجاه الثنائي (Unicode UAX #9) لتحديد موضع الحروف العربية (من اليمين إلى اليسار) والإنجليزية والأرقام (من اليسار إلى اليمين) وعلامات الترقيم المحايدة.</p>
+<h2>لماذا يُفضَّل العزل الحديث (Isolates) على التضمين القديم (Embeddings)؟</h2><p>كانت محارف التضمين القديمة (LRE/RLE/PDF) تؤثر أحيانًا في علامات الترقيم المجاورة خارج النطاق. لذلك أضاف معيار Unicode محارف العزل الحديثة LRI (U+2066) وRLI (U+2067) وFSI (U+2068) مع محرف الإغلاق PDI (U+2069) لعزل العبارات المدمجة بنظافة.</p>
+<h2>أكثر الأخطاء شيوعًا في واجهات التطبيقات العربية</h2><ul><li>فتح نطاق عزل (RLI أو FSI) دون إغلاقه بمحرف PDI، مما يسرّب الاتجاه إلى بقية الجملة.</li><li>استخدام أوامر فرض الاتجاه القسري (RLO/LRO) بدل إصلاح بنية النص أو استخدام وسوم HTML مثل dir=&quot;auto&quot; و&lt;bdi&gt;.</li><li>ترك محارف إغلاق يتيمة (PDF أو PDI) بعد تعديل نصوص الترجمة.</li></ul>
+    <div class="notice-box" style="margin-top:28px">
+      <strong>جرّب الفحص محليًا:</strong>
+      <p class="muted" style="margin:6px 0 12px">جميع أدوات Bidi Scope تعمل محليًا داخل متصفحك دون رفع ملفاتك أو نصوصك.</p>
+      <a class="btn primary" href="../../../ar/bidi-inspector/">افتح فاحص اتجاه النص العربي</a>
+    </div>
+  </article>
+  <section class="directory-section">
+  <h2>أدوات Bidi Scope الأخرى</h2>
+  <div class="link-grid"><a class="link-card" href="../../../ar/"><strong>افحص محارف Unicode المخفية ومشكلات اتجاه النص بأمان.</strong><span>افحص محارف Unicode المخفية، وأوامر عكس الاتجاه، ومؤشرات Trojan Source، والمحارف المتشابهة، وملفات JSON محليًا في متصفحك مجانًا دون رفع بيانات.</span></a><a class="link-card" href="../../../ar/invisible-character-detector/"><strong>اكشف المحارف المخفية وغير المرئية في النص أو الشيفرة.</strong><span>اكشف المسافات الصفرية (ZWSP) والمحارف غير المرئية وعلامات BOM والواصلات اللينة ومسافات NBSP في النصوص والشيفرة محليًا داخل متصفحك.</span></a><a class="link-card" href="../../../ar/unicode-text-cleaner/"><strong>نظّف النصوص من المحارف المخفية دون إفساد العربية أو الرموز التعبيرية.</strong><span>أزل المسافات الصفرية والمحارف المخفية الزائدة مع معاينة قبل وبعد وخيارات تطبيع Unicode، مع حماية تشكيل العربية والرموز التعبيرية ومحارف الوصل.</span></a><a class="link-card" href="../../../ar/bidi-inspector/"><strong>افحص اتجاه النصوص العربية والإنجليزية وحل مشكلات RTL بدقة.</strong><span>افحص النصوص العربية والمختلطة (RTL/LTR) لاكتشاف نطاقات العزل غير المغلقة وأوامر فرض الاتجاه وفحص الترتيب المخزن للمحارف محليًا.</span></a><a class="link-card" href="../../../ar/trojan-source-detector/"><strong>راجع الشيفرة البرمجية لاكتشاف مؤشرات Trojan Source وتضليل Unicode.</strong><span>راجع ملفات الشيفرة والنصوص لاكتشاف مؤشرات Trojan Source وأوامر عكس الاتجاه وخلط أنظمة الكتابة والمحارف المتشابهة وفق UTS #39 محليًا.</span></a><a class="link-card" href="../../../ar/unicode-text-compare/"><strong>قارن بين نصين واكشف الفروق المخفية غير الظاهرة بالعين.</strong><span>قارن نصين على مستوى نقاط ترميز Unicode لاكتشاف المحارف المخفية واختلافات التطبيع (NFC/NFD/NFKC) والمحارف المتشابهة بصريًا محليًا.</span></a><a class="link-card" href="../../../ar/json-localization-checker/"><strong>افحص ملفات ترجمة JSON لاكتشاف المحارف المخفية وأخطاء الاتجاه.</strong><span>افحص ملفات ترجمة JSON لاكتشاف المفاتيح المكررة وJSON التالف والمحارف المخفية ومشكلات اتجاه النص مع مسار JSON Pointer الدقيق محليًا.</span></a><a class="link-card" href="../../../ar/unicode-confusables/"><strong>اكشف المحارف المتشابهة بصريًا وخلط أنظمة الكتابة في النصوص والمعرّفات.</strong><span>اكشف المحارف المتشابهة بصريًا (Homoglyphs) وخلط الحروف اللاتينية مع السيريلية أو اليونانية اعتمادًا على بيانات Unicode UTS #39 v18.0.0 الرسمية محليًا.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">أداة مجانية ومفتوحة المصدر لفحص Unicode والمحارف المخفية واتجاه النصوص. تعمل محليًا 100% داخل متصفحك دون رفع بيانات أو حسابات أو تتبع.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأدوات</h3>
+        <ul>
+          <li><a href="../../../ar/invisible-character-detector/">كاشف المحارف المخفية</a></li>
+          <li><a href="../../../ar/unicode-text-cleaner/">تنظيف النصوص بأمان</a></li>
+          <li><a href="../../../ar/bidi-inspector/">فاحص اتجاه النص</a></li>
+          <li><a href="../../../ar/trojan-source-detector/">فاحص Trojan Source</a></li>
+          <li><a href="../../../ar/unicode-text-compare/">مقارنة النصوص</a></li>
+          <li><a href="../../../ar/json-localization-checker/">فاحص ملفات JSON</a></li>
+          <li><a href="../../../ar/unicode-confusables/">المحارف المتشابهة (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>الأدلة والمعايير</h3>
+        <ul>
+          <li><a href="../../../ar/guides/">جميع الأدلة التقنية</a></li>
+          <li><a href="../../../ar/guides/invisible-unicode-characters/">المحارف المخفية في Unicode</a></li>
+          <li><a href="../../../ar/guides/bidirectional-text-and-rtl-issues/">اتجاه النصوص المختلطة وRTL</a></li>
+          <li><a href="../../../ar/guides/trojan-source-unicode-security/">أمان الشيفرة وTrojan Source</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>المصدر المفتوح</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">ترخيص MIT</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">الإبلاغ عن مشكلة</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">سياسة الأمان</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>معالجة محلية 100% · بيانات Unicode 18.0.0 وUTS #39 v18.0.0 (ترخيص Unicode v3)</span>
+      <span>أداة سطر أوامر Python 0.1.0 متاحة بشكل مستقل على GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../app.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What Are Invisible Unicode Characters? Complete Practical Guide</title>
+<meta name="description" content="Learn what invisible Unicode characters are, why zero-width spaces, joiners, BOMs, and bidi controls exist, and when to keep or remove them.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/">
+<link rel="alternate" hreflang="ar" href="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/invisible-unicode-characters/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What Are Invisible Unicode Characters? Complete Practical Guide">
+<meta property="og:description" content="Learn what invisible Unicode characters are, why zero-width spaces, joiners, BOMs, and bidi controls exist, and when to keep or remove them.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Are Invisible Unicode Characters? Complete Practical Guide">
+<meta name="twitter:description" content="Learn what invisible Unicode characters are, why zero-width spaces, joiners, BOMs, and bidi controls exist, and when to keep or remove them.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What Are Invisible Unicode Characters?","description":"Learn what invisible Unicode characters are, why zero-width spaces, joiners, BOMs, and bidi controls exist, and when to keep or remove them.","url":"https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Bidi Scope","url":"https://mshjooffice-bit.github.io/bidi-scope/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mshjooffice-bit.github.io/bidi-scope/guides/"},{"@type":"ListItem","position":3,"name":"What Are Invisible Unicode Characters?","item":"https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/"}]}]}</script>
+</head>
+<body data-tool="guide" data-base="../../">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="Primary"><a href="../../invisible-character-detector/">Invisible</a><a href="../../unicode-text-cleaner/">Cleaner</a><a href="../../bidi-inspector/">Bidi RTL</a><a href="../../trojan-source-detector/">Security</a><a href="../../unicode-text-compare/">Compare</a><a href="../../guides/">Guides</a></nav>
+    <div class="header-actions">
+      <a href="../../ar/guides/invisible-unicode-characters/" lang="ar" hreflang="ar">العربية</a>
+      <button id="theme" type="button">Theme</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../">Bidi Scope</a><span aria-hidden="true">/</span>
+    <a href="../../guides/">Guides</a><span aria-hidden="true">/</span>
+    <span>What Are Invisible Unicode Characters?</span>
+  </nav>
+  <article class="prose">
+    <header class="hero">
+      <p class="kicker">Technical Guide · Unicode Standards</p>
+      <h1>What Are Invisible Unicode Characters?</h1>
+      <p class="lead">An evidence-based guide to zero-width spaces, joiners, directional controls, soft hyphens, and variation selectors — and why not every invisible character is an error.</p>
+      <div class="actions-row">
+        <a class="btn primary" href="../../invisible-character-detector/">Open Invisible Character Detector</a>
+      </div>
+    </header>
+    <h2>Why invisible characters exist in Unicode</h2><p>Unicode encodes more than visible letters and digits. To represent human languages accurately across scripts, bidirectional writing systems, typography, and modern emoji, the Unicode Standard defines format control characters (General Category Cf), special space separators (Zs), and variation selectors (Mn). Many of these code points have zero visual width on their own, yet control how neighboring characters join, break, or align.</p>
+<h2>The most common invisible characters you will encounter</h2><ul><li>Zero Width Space (ZWSP, U+200B): Marks an invisible word-break opportunity. Often leaks into text copied from rich editors, PDFs, or web pages, breaking URLs, identifiers, and string searches.</li><li>Zero Width Non-Joiner (ZWNJ, U+200C): Essential in Persian, Arabic, and Indic scripts to prevent cursive joining between adjacent letters (for example, Persian «می‌خواهم»).</li><li>Zero Width Joiner (ZWJ, U+200D): Combines multiple emoji code points into single composite emojis (such as family or profession emojis) and controls cursive joining in Arabic and Indic scripts.</li><li>Byte Order Mark (BOM, U+FEFF): Valid as an optional UTF-8 signature at byte 0 of a file, though some strict parsers reject it; mid-string occurrences are almost always stray artifacts.</li><li>Soft Hyphen (SHY, U+00AD): Indicates a hyphenation hint when wrapping lines; invisible until a line break occurs, frequently copied from PDFs.</li><li>Non-Breaking Space (NBSP, U+00A0) and Narrow NBSP (U+202F): Look like regular spaces but prevent line wrapping. Common in typography and ICU date/time output, yet notorious for breaking CSV parsing or code indentation.</li><li>Bidirectional Controls (U+061C, U+200E–U+200F, U+202A–U+202E, U+2066–U+2069): Manage mixed right-to-left (Arabic, Hebrew) and left-to-right (Latin) text per UAX #9.</li><li>Variation Selectors (U+FE00–U+FE0F): Tell renderers whether to show text style (VS15) or colorful emoji style (VS16).</li></ul>
+<h2>Are invisible characters always dangerous?</h2><p>No. Treating every invisible character as malicious or &quot;AI-generated&quot; causes real damage: stripping ZWJ breaks emojis, stripping ZWNJ corrupts Persian and Arabic spelling, and stripping LRM/RLM/ALM ruins punctuation placement in RTL interfaces. Always inspect the specific code point and its surrounding context before deleting anything.</p>
+<h2>How to inspect them safely</h2><p>Paste suspicious text or drop UTF-8 / JSON files into the Bidi Scope Invisible Character Detector. Every scan runs strictly in your browser memory without uploading confidential text to a server, showing official Unicode names, categories, positions, and context-aware recommendations.</p>
+    <div class="notice-box" style="margin-top:28px">
+      <strong>Inspect your own text locally:</strong>
+      <p class="muted" style="margin:6px 0 12px">All Bidi Scope tools process text strictly inside your browser memory with no uploads or tracking.</p>
+      <a class="btn primary" href="../../invisible-character-detector/">Open Invisible Character Detector</a>
+    </div>
+  </article>
+  <section class="directory-section">
+  <h2>Other Bidi Scope tools</h2>
+  <div class="link-grid"><a class="link-card" href="../../"><strong>Inspect invisible Unicode characters and text direction safely.</strong><span>Inspect invisible Unicode characters, bidirectional text overrides, Trojan Source risks, UTS #39 confusables, and JSON localization files privately in your browser.</span></a><a class="link-card" href="../../invisible-character-detector/"><strong>Find hidden and invisible Unicode characters in text or code.</strong><span>Detect zero-width spaces (U+200B), soft hyphens, BOM, NBSP, variation selectors, and hidden Unicode formatting characters locally in your browser.</span></a><a class="link-card" href="../../unicode-text-cleaner/"><strong>Clean invisible Unicode characters without breaking valid text.</strong><span>Safely remove zero-width spaces, stray BOMs, soft hyphens, and unwanted controls with before/after diff preview and optional NFC/NFD/NFKC normalization.</span></a><a class="link-card" href="../../bidi-inspector/"><strong>Debug bidirectional RTL/LTR text and invisible direction controls.</strong><span>Check Arabic, Hebrew, and mixed RTL/LTR text for unclosed isolates, unmatched PDF/PDI controls, directional overrides, and stored logical character order.</span></a><a class="link-card" href="../../trojan-source-detector/"><strong>Review source code for Trojan Source and hidden Unicode risks.</strong><span>Review source code and text files for Trojan Source bidi overrides, unbalanced scopes, mixed-script identifiers, and UTS #39 confusables locally in your browser.</span></a><a class="link-card" href="../../unicode-text-compare/"><strong>Compare two texts to uncover invisible Unicode differences.</strong><span>Compare two strings at the Unicode code-point level to find hidden invisible characters, NFC/NFD/NFKC normalization differences, and UTS #39 confusables.</span></a><a class="link-card" href="../../json-localization-checker/"><strong>Inspect JSON localization files for hidden Unicode and bidi bugs.</strong><span>Validate UTF-8 JSON localization files for malformed syntax, duplicate keys, invisible Unicode controls, and bidirectional issues with exact RFC 6901 JSON Pointers.</span></a><a class="link-card" href="../../unicode-confusables/"><strong>Detect Unicode confusables, homoglyphs, and mixed-script text.</strong><span>Detect visually confusable Unicode characters, homoglyph spoofing, and mixed-script identifiers using official Unicode UTS #39 v18.0.0 data locally.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">Free, open-source Unicode inspector and text security toolkit. Runs 100% locally in your browser with no uploads, accounts, ads, or analytics.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="../../invisible-character-detector/">Invisible Character Detector</a></li>
+          <li><a href="../../unicode-text-cleaner/">Unicode Text Cleaner</a></li>
+          <li><a href="../../bidi-inspector/">Bidirectional RTL Inspector</a></li>
+          <li><a href="../../trojan-source-detector/">Trojan Source Detector</a></li>
+          <li><a href="../../unicode-text-compare/">Unicode Text Compare</a></li>
+          <li><a href="../../json-localization-checker/">JSON Localization Checker</a></li>
+          <li><a href="../../unicode-confusables/">Unicode Confusables (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guides & Standards</h3>
+        <ul>
+          <li><a href="../../guides/">All Technical Guides</a></li>
+          <li><a href="../../guides/invisible-unicode-characters/">Invisible Unicode Characters</a></li>
+          <li><a href="../../guides/bidirectional-text-and-rtl-issues/">Bidirectional Text & RTL</a></li>
+          <li><a href="../../guides/trojan-source-unicode-security/">Trojan Source Security</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Open Source</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">Report an issue</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">Security Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>100% local processing · Unicode 18.0.0 & UTS #39 v18.0.0 data (Unicode License v3)</span>
+      <span>Python CLI 0.1.0 available separately on GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../../app.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ما هي محارف Unicode المخفية وغير المرئية؟ دليل عملي شامل</title>
+<meta name="description" content="تعرّف على المحارف المخفية في Unicode مثل المسافة الصفرية وBOM ومحارف الوصل وعلامات الاتجاه، ومتى تكون ضرورية ومتى تستدعي الإزالة.">
+<link rel="canonical" href="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/invisible-unicode-characters/">
+<link rel="alternate" hreflang="en" href="https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/">
+<link rel="alternate" hreflang="ar" href="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/invisible-unicode-characters/">
+<link rel="alternate" hreflang="x-default" href="https://mshjooffice-bit.github.io/bidi-scope/guides/invisible-unicode-characters/">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bidi Scope">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ما هي محارف Unicode المخفية وغير المرئية؟ دليل عملي شامل">
+<meta property="og:description" content="تعرّف على المحارف المخفية في Unicode مثل المسافة الصفرية وBOM ومحارف الوصل وعلامات الاتجاه، ومتى تكون ضرورية ومتى تستدعي الإزالة.">
+<meta property="og:url" content="https://mshjooffice-bit.github.io/bidi-scope/ar/guides/invisible-unicode-characters/">
+<meta property="og:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ما هي محارف Unicode المخفية وغير المرئية؟ دليل عملي شامل">
+<meta name="twitter:description" content="تعرّف على المحارف المخفية في Unicode مثل المسافة الصفرية وBOM ومحارف الوصل وعلامات الاتجاه، ومتى تكون ضرورية ومتى تستدعي الإزالة.">
+<meta name="twitter:image" content="https://mshjooffice-bit.github.io/bidi-scope/assets/og-card.svg">
+<link rel="stylesheet" href="../../../style.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ما هي محارف Unicode المخفية وغير المرئية؟","description":"تعرّف على المحارف المخفية في Unicode مثل المسافة الصفرية وBOM ومحارف الوصل وعلامات الاتجاه، ومتى تكون ضرورية ومتى تستدعي الإزالة.","url":"https://mshjooffice-bit.github.io/bidi-scope/ar/guides/invisible-unicode-characters/","inLanguage":"ar","datePublished":"2026-12-07","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Bidi Scope","url":"https://mshjooffice-bit.github.io/bidi-scope/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bidi Scope","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/"},{"@type":"ListItem","position":2,"name":"الأدلة","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/guides/"},{"@type":"ListItem","position":3,"name":"ما هي محارف Unicode المخفية وغير المرئية؟","item":"https://mshjooffice-bit.github.io/bidi-scope/ar/guides/invisible-unicode-characters/"}]}]}</script>
+</head>
+<body data-tool="guide" data-base="../../../">
+<a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../ar/"><span class="brand-mark" aria-hidden="true">↔</span>Bidi Scope</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي"><a href="../../../ar/invisible-character-detector/">المحارف المخفية</a><a href="../../../ar/unicode-text-cleaner/">التنظيف الآمن</a><a href="../../../ar/bidi-inspector/">اتجاه النص</a><a href="../../../ar/trojan-source-detector/">الأمان</a><a href="../../../ar/unicode-text-compare/">المقارنة</a><a href="../../../ar/guides/">الأدلة</a></nav>
+    <div class="header-actions">
+      <a href="../../../guides/invisible-unicode-characters/" lang="en" hreflang="en">English</a>
+      <button id="theme" type="button">المظهر</button>
+    </div>
+  </div>
+</header>
+<main id="main-content" class="container">
+  <nav class="breadcrumbs" aria-label="مسار الصفحة">
+    <a href="../../../ar/">Bidi Scope</a><span aria-hidden="true">/</span>
+    <a href="../../../ar/guides/">الأدلة</a><span aria-hidden="true">/</span>
+    <span>ما هي محارف Unicode المخفية وغير المرئية؟</span>
+  </nav>
+  <article class="prose">
+    <header class="hero">
+      <p class="kicker">دليل تقني · معايير Unicode</p>
+      <h1>ما هي محارف Unicode المخفية وغير المرئية؟</h1>
+      <p class="lead">دليل عملي يوضح لماذا توجد المحارف غير المرئية في معيار Unicode، وكيف تفرّق بين المحارف اللغوية الضرورية والمحارف الزائدة التي تعطّل النصوص والشيفرة.</p>
+      <div class="actions-row">
+        <a class="btn primary" href="../../../ar/invisible-character-detector/">افتح كاشف المحارف المخفية</a>
+      </div>
+    </header>
+    <h2>لماذا توجد محارف غير مرئية في معيار Unicode؟</h2><p>لا يقتصر معيار Unicode على الحروف والأرقام الظاهرة، بل يضم محارف تنسيق وتحكم (الفئة العامة Cf) ومسافات خاصة (Zs) ومحددات متغيرات (Mn) لضبط اتصال الحروف العربية والفارسية، وعرض النصوص ثنائية الاتجاه، وتكوين الرموز التعبيرية المركبة. هذه المحارف لا تظهر لها مساحة مرئية مستقلة، لكنها تؤثر مباشرة في كيفية عرض النص أو معالجته.</p>
+<h2>أشهر المحارف المخفية التي تصادفها يوميًا</h2><ul><li>المسافة الصفرية (ZWSP · U+200B): تشير إلى موضع مسموح فيه بكسر السطر دون مسافة ظاهرة. كثيرًا ما تتسرب عند النسخ من المستندات أو الصفحات أو أدوات الذكاء الاصطناعي وتفسد المطابقة والروابط.</li><li>مانع الوصل الصفري (ZWNJ · U+200C): أساسي في الفارسية وبعض السياقات العربية لمنع اتصال حرفين متجاورين دون إدخال مسافة.</li><li>واصل الحروف الصفري (ZWJ · U+200D): يُستخدم لربط الرموز التعبيرية المركبة (مثل رموز العائلة والمهن) ولضبط بعض أشكال الوصل في العربية واللغات الهندية.</li><li>علامة ترتيب البايتات (BOM · U+FEFF): قد توجد في بداية ملف UTF-8، لكن ظهورها في منتصف النص يكون عادةً أثرًا زائدًا يربك المعالجة.</li><li>الواصلة اللينة (SHY · U+00AD) والمسافة غير القابلة للكسر (NBSP · U+00A0): شائعتان في ملفات PDF والمحررات المنسقة وقد تسببان مشكلات في الشيفرة وملفات CSV.</li><li>محارف التحكم في الاتجاه (ALM وLRM وRLM وLRI/RLI/FSI/PDI وLRO/RLO): تضبط اتجاه النصوص المختلطة بين العربية والإنجليزية وفق UAX #9.</li></ul>
+<h2>ليست كل المحارف المخفية خطيرة</h2><p>حذف جميع المحارف غير المرئية دون تمييز خطأ شائع؛ لأنه يكسر الرموز التعبيرية المركبة، ويشوّه كلمات فارسية وعربية صحيحة، ويعكس علامات الترقيم في الواجهات العربية. الفحص الواعي بالسياق هو الخطوة الأولى الآمنة.</p>
+    <div class="notice-box" style="margin-top:28px">
+      <strong>جرّب الفحص محليًا:</strong>
+      <p class="muted" style="margin:6px 0 12px">جميع أدوات Bidi Scope تعمل محليًا داخل متصفحك دون رفع ملفاتك أو نصوصك.</p>
+      <a class="btn primary" href="../../../ar/invisible-character-detector/">افتح كاشف المحارف المخفية</a>
+    </div>
+  </article>
+  <section class="directory-section">
+  <h2>أدوات Bidi Scope الأخرى</h2>
+  <div class="link-grid"><a class="link-card" href="../../../ar/"><strong>افحص محارف Unicode المخفية ومشكلات اتجاه النص بأمان.</strong><span>افحص محارف Unicode المخفية، وأوامر عكس الاتجاه، ومؤشرات Trojan Source، والمحارف المتشابهة، وملفات JSON محليًا في متصفحك مجانًا دون رفع بيانات.</span></a><a class="link-card" href="../../../ar/invisible-character-detector/"><strong>اكشف المحارف المخفية وغير المرئية في النص أو الشيفرة.</strong><span>اكشف المسافات الصفرية (ZWSP) والمحارف غير المرئية وعلامات BOM والواصلات اللينة ومسافات NBSP في النصوص والشيفرة محليًا داخل متصفحك.</span></a><a class="link-card" href="../../../ar/unicode-text-cleaner/"><strong>نظّف النصوص من المحارف المخفية دون إفساد العربية أو الرموز التعبيرية.</strong><span>أزل المسافات الصفرية والمحارف المخفية الزائدة مع معاينة قبل وبعد وخيارات تطبيع Unicode، مع حماية تشكيل العربية والرموز التعبيرية ومحارف الوصل.</span></a><a class="link-card" href="../../../ar/bidi-inspector/"><strong>افحص اتجاه النصوص العربية والإنجليزية وحل مشكلات RTL بدقة.</strong><span>افحص النصوص العربية والمختلطة (RTL/LTR) لاكتشاف نطاقات العزل غير المغلقة وأوامر فرض الاتجاه وفحص الترتيب المخزن للمحارف محليًا.</span></a><a class="link-card" href="../../../ar/trojan-source-detector/"><strong>راجع الشيفرة البرمجية لاكتشاف مؤشرات Trojan Source وتضليل Unicode.</strong><span>راجع ملفات الشيفرة والنصوص لاكتشاف مؤشرات Trojan Source وأوامر عكس الاتجاه وخلط أنظمة الكتابة والمحارف المتشابهة وفق UTS #39 محليًا.</span></a><a class="link-card" href="../../../ar/unicode-text-compare/"><strong>قارن بين نصين واكشف الفروق المخفية غير الظاهرة بالعين.</strong><span>قارن نصين على مستوى نقاط ترميز Unicode لاكتشاف المحارف المخفية واختلافات التطبيع (NFC/NFD/NFKC) والمحارف المتشابهة بصريًا محليًا.</span></a><a class="link-card" href="../../../ar/json-localization-checker/"><strong>افحص ملفات ترجمة JSON لاكتشاف المحارف المخفية وأخطاء الاتجاه.</strong><span>افحص ملفات ترجمة JSON لاكتشاف المفاتيح المكررة وJSON التالف والمحارف المخفية ومشكلات اتجاه النص مع مسار JSON Pointer الدقيق محليًا.</span></a><a class="link-card" href="../../../ar/unicode-confusables/"><strong>اكشف المحارف المتشابهة بصريًا وخلط أنظمة الكتابة في النصوص والمعرّفات.</strong><span>اكشف المحارف المتشابهة بصريًا (Homoglyphs) وخلط الحروف اللاتينية مع السيريلية أو اليونانية اعتمادًا على بيانات Unicode UTS #39 v18.0.0 الرسمية محليًا.</span></a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bidi Scope 3.0</h3>
+        <p class="muted">أداة مجانية ومفتوحة المصدر لفحص Unicode والمحارف المخفية واتجاه النصوص. تعمل محليًا 100% داخل متصفحك دون رفع بيانات أو حسابات أو تتبع.</p>
+      </div>
+      <div class="footer-col">
+        <h3>الأدوات</h3>
+        <ul>
+          <li><a href="../../../ar/invisible-character-detector/">كاشف المحارف المخفية</a></li>
+          <li><a href="../../../ar/unicode-text-cleaner/">تنظيف النصوص بأمان</a></li>
+          <li><a href="../../../ar/bidi-inspector/">فاحص اتجاه النص</a></li>
+          <li><a href="../../../ar/trojan-source-detector/">فاحص Trojan Source</a></li>
+          <li><a href="../../../ar/unicode-text-compare/">مقارنة النصوص</a></li>
+          <li><a href="../../../ar/json-localization-checker/">فاحص ملفات JSON</a></li>
+          <li><a href="../../../ar/unicode-confusables/">المحارف المتشابهة (UTS #39)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>الأدلة والمعايير</h3>
+        <ul>
+          <li><a href="../../../ar/guides/">جميع الأدلة التقنية</a></li>
+          <li><a href="../../../ar/guides/invisible-unicode-characters/">المحارف المخفية في Unicode</a></li>
+          <li><a href="../../../ar/guides/bidirectional-text-and-rtl-issues/">اتجاه النصوص المختلطة وRTL</a></li>
+          <li><a href="../../../ar/guides/trojan-source-unicode-security/">أمان الشيفرة وTrojan Source</a></li>
+          <li><a href="https://www.unicode.org/reports/tr9/">Unicode UAX #9</a></li>
+          <li><a href="https://www.unicode.org/reports/tr39/">Unicode UTS #39</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>المصدر المفتوح</h3>
+        <ul>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope">GitHub Repository</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/LICENSE">ترخيص MIT</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/issues">الإبلاغ عن مشكلة</a></li>
+          <li><a href="https://github.com/mshjooffice-bit/bidi-scope/blob/main/SECURITY.md">سياسة الأمان</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>معالجة محلية 100% · بيانات Unicode 18.0.0 وUTS #39 v18.0.0 (ترخيص Unicode v3)</span>
+      <span>أداة سطر أوامر Python 0.1.0 متاحة بشكل مستقل على GitHub</span>
+    </div>
+  </div>
+</footer>
+<script src="../../../app.js?v=3" defer></script>
+</body>
+</html>
