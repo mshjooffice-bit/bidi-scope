@@ -17,7 +17,16 @@ function walkHtml(dir, out = []){
 }
 
 const allHtml = walkHtml(docsDir);
-const indexableHtml = allHtml.filter(p => path.basename(p) !== '404.html');
+// Google ownership verification files are not indexable site pages.
+// Only accept a root-level verification file with matching filename and content.
+function isGoogleVerificationFile(filePath){
+  const rel = path.relative(docsDir, filePath);
+  return /^google[0-9a-f]{16}\.html$/.test(rel) &&
+    fs.readFileSync(filePath, 'utf8').trim() === 'google-site-verification: ' + rel;
+}
+
+const indexableHtml = allHtml.filter(p =>
+  path.basename(p) !== '404.html' && !isGoogleVerificationFile(p));
 
 function urlPathForFile(filePath){
   const rel = path.relative(docsDir, filePath).replace(/\\/g, '/');
